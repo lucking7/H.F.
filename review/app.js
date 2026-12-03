@@ -38,12 +38,6 @@ const glass = new Map([
 ]);
 
 const assetDirectories = new Set(["flags", "logo", "rex-icons", "signal"]);
-const psdPaths = new Set([
-  "signal/flash00001.png",
-  "logo/apple/apple_store00008.png",
-  "logo/apple/apple_store00009.png",
-  "logo/apple/apple_store00010.png",
-]);
 const statusLabels = { unreviewed: "未审核", pass: "通过", revise: "需调整" };
 const rawPrefix = "https://raw.githubusercontent.com/lucking7/H.F./main/";
 const storageKey = "h.f-icon-review-v1";
@@ -53,7 +47,7 @@ const repoUrl = new URL("../", location.href);
 const ids = [
   "collection", "search", "filter", "grid", "results-count", "page-position", "page-prev", "page-next",
   "stage", "stage-img", "tone-dark", "tone-light", "size-fit", "size-144", "size-32", "item-title",
-  "item-subtitle", "item-path", "item-dims", "item-count", "item-format", "open-png", "open-icns", "open-psd",
+  "item-subtitle", "item-path", "item-dims", "item-count", "item-format", "open-png", "open-icns",
   "prev-item", "next-item", "mark-pass", "mark-revise", "mark-summary", "reviewed-count", "export", "notice",
   "inspector", "empty", "empty-message", "collection-title", "collection-info", "progress-fill",
 ];
@@ -91,9 +85,7 @@ async function loadIndex([filename, title]) {
     const nativeFile = path.match(/^(logo\/ai-glass|flags\/macos|flags\/regions\/(?:symbols|letters))\/(?:png|144px)\/([\w-]+)\.png$/);
     const icnsDirectory = nativeFile && !nativeFile[1].startsWith("flags/regions/") ? nativeFile[1] : null;
     const detail = nativeFile?.[1] === "logo/ai-glass" && glass.get(nativeFile[2]);
-    const psd = psdPaths.has(path);
-    const basename = path.slice(path.lastIndexOf("/") + 1);
-    const preview = psd ? `review/previews/${basename}` : path;
+    const preview = path;
     const thumbnail = nativeFile
       ? `${nativeFile[1]}/144px/${nativeFile[2]}.png`
       : preview.replace(/^signal\/routing-policy\/1024\//, "signal/routing-policy/144/");
@@ -103,7 +95,6 @@ async function loadIndex([filename, title]) {
       filename,
       keywords: detail ? `${detail[0]} ${detail[1]} ${detail[2]}` : "",
       icns: icnsDirectory ? `${icnsDirectory}/icns/${nativeFile[2]}.icns` : null,
-      psdFilename: psd ? basename.replace(/\.png$/, ".psd") : null,
       preview,
       thumbnail,
     };
@@ -254,23 +245,11 @@ function renderInspector() {
   setText("item-subtitle", selected.subtitle || selected.filename);
   setText("item-path", selected.path);
   setText("item-count", `${position + 1} / ${matches.length}`);
-  let format = "PNG";
-  if (selected.icns) format = "PNG · ICNS";
-  if (selected.psdFilename) format = "PSD · PNG 预览";
-  setText("item-format", format);
+  setText("item-format", selected.icns ? "PNG · ICNS" : "PNG");
   ui["open-png"].href = assetUrl(selected.preview);
-  ui["open-png"].title = selected.psdFilename ? "打开 PNG 预览" : "打开原尺寸 PNG";
-  ui["open-png"].firstChild.textContent = selected.psdFilename ? "PNG 预览" : "原图";
   ui["open-icns"].hidden = !selected.icns;
   if (selected.icns) ui["open-icns"].href = assetUrl(selected.icns);
   else ui["open-icns"].removeAttribute("href");
-  ui["open-psd"].hidden = !selected.psdFilename;
-  if (selected.psdFilename) {
-    ui["open-psd"].href = assetUrl(selected.path);
-    ui["open-psd"].download = selected.psdFilename;
-  } else {
-    ui["open-psd"].removeAttribute("href");
-  }
   ui["prev-item"].disabled = position <= 0;
   ui["next-item"].disabled = position + 1 >= matches.length;
   setPreview(selected);

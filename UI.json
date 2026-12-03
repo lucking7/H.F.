@@ -3,44 +3,12 @@
   "description": "Original UI icons and decorative ink drawings.",
   "icons": [
     {
-      "name": "FingerAction",
-      "url": "https://raw.githubusercontent.com/lucking7/H.F./main/signal/FingerAction.png"
-    },
-    {
-      "name": "HandsGun",
-      "url": "https://raw.githubusercontent.com/lucking7/H.F./main/signal/HandsGun.png"
-    },
-    {
-      "name": "acceptable",
-      "url": "https://raw.githubusercontent.com/lucking7/H.F./main/signal/acceptable.png"
-    },
-    {
-      "name": "age",
-      "url": "https://raw.githubusercontent.com/lucking7/H.F./main/signal/age.png"
-    },
-    {
-      "name": "antenna",
-      "url": "https://raw.githubusercontent.com/lucking7/H.F./main/signal/antenna.png"
-    },
-    {
-      "name": "anticlockwise",
-      "url": "https://raw.githubusercontent.com/lucking7/H.F./main/signal/anticlockwise.png"
-    },
-    {
-      "name": "application",
-      "url": "https://raw.githubusercontent.com/lucking7/H.F./main/signal/application.png"
-    },
-    {
       "name": "astrology",
       "url": "https://raw.githubusercontent.com/lucking7/H.F./main/signal/astrology.png"
     },
     {
       "name": "astronomy",
       "url": "https://raw.githubusercontent.com/lucking7/H.F./main/signal/astronomy.png"
-    },
-    {
-      "name": "branching",
-      "url": "https://raw.githubusercontent.com/lucking7/H.F./main/signal/branching.png"
     },
     {
       "name": "brightstar1",
@@ -53,46 +21,6 @@
     {
       "name": "crystal",
       "url": "https://raw.githubusercontent.com/lucking7/H.F./main/signal/crystal.png"
-    },
-    {
-      "name": "data00001",
-      "url": "https://raw.githubusercontent.com/lucking7/H.F./main/signal/data00001.png"
-    },
-    {
-      "name": "data00002",
-      "url": "https://raw.githubusercontent.com/lucking7/H.F./main/signal/data00002.png"
-    },
-    {
-      "name": "equalizer",
-      "url": "https://raw.githubusercontent.com/lucking7/H.F./main/signal/equalizer.png"
-    },
-    {
-      "name": "film",
-      "url": "https://raw.githubusercontent.com/lucking7/H.F./main/signal/film.png"
-    },
-    {
-      "name": "film00001",
-      "url": "https://raw.githubusercontent.com/lucking7/H.F./main/signal/film00001.png"
-    },
-    {
-      "name": "flash00001",
-      "url": "https://raw.githubusercontent.com/lucking7/H.F./main/signal/flash00001.png"
-    },
-    {
-      "name": "flash00002",
-      "url": "https://raw.githubusercontent.com/lucking7/H.F./main/signal/flash00002.png"
-    },
-    {
-      "name": "globe00001",
-      "url": "https://raw.githubusercontent.com/lucking7/H.F./main/signal/globe00001.png"
-    },
-    {
-      "name": "globe00002",
-      "url": "https://raw.githubusercontent.com/lucking7/H.F./main/signal/globe00002.png"
-    },
-    {
-      "name": "globe00003",
-      "url": "https://raw.githubusercontent.com/lucking7/H.F./main/signal/globe00003.png"
     },
     {
       "name": "internet00002",
@@ -115,26 +43,6 @@
       "url": "https://raw.githubusercontent.com/lucking7/H.F./main/signal/magicsun.png"
     },
     {
-      "name": "radar00001",
-      "url": "https://raw.githubusercontent.com/lucking7/H.F./main/signal/radar00001.png"
-    },
-    {
-      "name": "radar00002",
-      "url": "https://raw.githubusercontent.com/lucking7/H.F./main/signal/radar00002.png"
-    },
-    {
-      "name": "rocket00001",
-      "url": "https://raw.githubusercontent.com/lucking7/H.F./main/signal/rocket00001.png"
-    },
-    {
-      "name": "satellite00001",
-      "url": "https://raw.githubusercontent.com/lucking7/H.F./main/signal/satellite00001.png"
-    },
-    {
-      "name": "scissor00001",
-      "url": "https://raw.githubusercontent.com/lucking7/H.F./main/signal/scissor00001.png"
-    },
-    {
       "name": "star",
       "url": "https://raw.githubusercontent.com/lucking7/H.F./main/signal/star.png"
     },
@@ -143,24 +51,8 @@
       "url": "https://raw.githubusercontent.com/lucking7/H.F./main/signal/stars.png"
     },
     {
-      "name": "streaming00001",
-      "url": "https://raw.githubusercontent.com/lucking7/H.F./main/signal/streaming00001.png"
-    },
-    {
-      "name": "streaming00002",
-      "url": "https://raw.githubusercontent.com/lucking7/H.F./main/signal/streaming00002.png"
-    },
-    {
       "name": "swirl00001",
       "url": "https://raw.githubusercontent.com/lucking7/H.F./main/signal/swirl00001.png"
-    },
-    {
-      "name": "switch00001",
-      "url": "https://raw.githubusercontent.com/lucking7/H.F./main/signal/switch00001.png"
-    },
-    {
-      "name": "switch00002",
-      "url": "https://raw.githubusercontent.com/lucking7/H.F./main/signal/switch00002.png"
     },
     {
       "name": "Ink - Smart",
