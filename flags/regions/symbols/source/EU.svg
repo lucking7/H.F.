@@ -1,19 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
-<title>Folded gold ballot entering a cobalt ballot box</title>
-<g id="Box">
-<path fill="#244D96" d="M174 563 H850 L840 787 Q838 849 779 849 H245 Q185 849 183 787 Z"/>
-</g>
-<g id="Lid">
-<path fill="#19385F" d="M245 470 Q253 454 276 454 H748 Q769 454 780 470 L858 560 Q874 585 844 598 H181 Q151 586 167 560 Z"/>
-<path fill="#7190BA" d="M248 469 Q253 454 276 454 H748 Q765 454 775 469 L850 552 Q859 564 843 567 H181 Q165 564 174 552 Z"/>
-<path fill="#142D4C" d="M324 495 H703 Q715 495 722 504 L736 519 Q743 529 729 529 H293 Q282 529 290 519 L305 503 Q313 495 324 495 Z"/>
-</g>
-<g id="Ballot">
-<path fill="#D9A746" d="M381 127 Q385 118 396 123 L669 246 L716 322 L635 512 H564 L280 382 Q271 378 276 367 Z"/>
-<path fill="#F2CF83" d="M667 245 L715 322 L650 293 Q645 291 647 286 Z"/>
-<path fill="#21467F" d="M366 301 L410 278 L454 346 L587 236 L622 274 L448 423 Q440 429 434 419 Z"/>
-</g><g id="EU-inscription" fill="#FFF4D8">
-<path d="M389 649 H497 V679 H423 V706 H485 V735 H423 V762 H499 V792 H389 Z"/>
-<path d="M525 649 H560 V738 Q560 764 581 764 Q605 764 605 738 V649 H640 V741 Q640 795 581 795 Q525 795 525 741 Z"/>
-</g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><defs><linearGradient id="EU-Box-244D96" gradientUnits="userSpaceOnUse" x1="0" y1="563" x2="0" y2="849"><stop offset="0" stop-color="#31589C"/><stop offset=".55" stop-color="#244D96"/><stop offset="1" stop-color="#1B3B72"/></linearGradient></defs><defs><linearGradient id="EU-Lid-19385F" gradientUnits="userSpaceOnUse" x1="0" y1="454" x2="0" y2="598"><stop offset="0" stop-color="#274469"/><stop offset=".55" stop-color="#19385F"/><stop offset="1" stop-color="#132B48"/></linearGradient><linearGradient id="EU-Lid-7190BA" gradientUnits="userSpaceOnUse" x1="0" y1="454" x2="0" y2="598"><stop offset="0" stop-color="#7A97BE"/><stop offset=".55" stop-color="#7190BA"/><stop offset="1" stop-color="#566D8D"/></linearGradient><linearGradient id="EU-Lid-142D4C" gradientUnits="userSpaceOnUse" x1="0" y1="454" x2="0" y2="598"><stop offset="0" stop-color="#223A57"/><stop offset=".55" stop-color="#142D4C"/><stop offset="1" stop-color="#0F223A"/></linearGradient></defs><defs><linearGradient id="EU-Ballot-D9A746" gradientUnits="userSpaceOnUse" x1="0" y1="121" x2="0" y2="512"><stop offset="0" stop-color="#DBAC51"/><stop offset=".55" stop-color="#D9A746"/><stop offset="1" stop-color="#A57F35"/></linearGradient><linearGradient id="EU-Ballot-F2CF83" gradientUnits="userSpaceOnUse" x1="0" y1="121" x2="0" y2="512"><stop offset="0" stop-color="#F3D28A"/><stop offset=".55" stop-color="#F2CF83"/><stop offset="1" stop-color="#B89D64"/></linearGradient><linearGradient id="EU-Ballot-21467F" gradientUnits="userSpaceOnUse" x1="0" y1="121" x2="0" y2="512"><stop offset="0" stop-color="#2E5187"/><stop offset=".55" stop-color="#21467F"/><stop offset="1" stop-color="#193561"/></linearGradient></defs><defs><linearGradient id="EU-EU-inscription-FFF4D8" gradientUnits="userSpaceOnUse" x1="0" y1="647" x2="0" y2="797"><stop offset="0" stop-color="#FFF5DA"/><stop offset=".55" stop-color="#FFF4D8"/><stop offset="1" stop-color="#C2B9A4"/></linearGradient></defs><g transform="translate(512 512) scale(1.0714) translate(-512.5 -485.0)"><g id="Box">
+<path fill="url(#EU-Box-244D96)" d="M174 563 H850 L840 787 Q838 849 779 849 H245 Q185 849 183 787 Z" />
+</g><g id="Lid">
+<path fill="url(#EU-Lid-19385F)" d="M245 470 Q253 454 276 454 H748 Q769 454 780 470 L858 560 Q874 585 844 598 H181 Q151 586 167 560 Z" />
+<path fill="url(#EU-Lid-7190BA)" d="M248 469 Q253 454 276 454 H748 Q765 454 775 469 L850 552 Q859 564 843 567 H181 Q165 564 174 552 Z" />
+<path fill="url(#EU-Lid-142D4C)" d="M324 495 H703 Q715 495 722 504 L736 519 Q743 529 729 529 H293 Q282 529 290 519 L305 503 Q313 495 324 495 Z" />
+</g><g id="Ballot">
+<path fill="url(#EU-Ballot-D9A746)" d="M381 127 Q385 118 396 123 L669 246 L716 322 L635 512 H564 L280 382 Q271 378 276 367 Z" />
+<path fill="url(#EU-Ballot-F2CF83)" d="M667 245 L715 322 L650 293 Q645 291 647 286 Z" />
+<path fill="url(#EU-Ballot-21467F)" d="M366 301 L410 278 L454 346 L587 236 L622 274 L448 423 Q440 429 434 419 Z" />
+</g><g id="EU-inscription" fill="url(#EU-EU-inscription-FFF4D8)" stroke="url(#EU-EU-inscription-FFF4D8)" stroke-width="4" stroke-linejoin="round">
+<path d="M389 649 H497 V679 H423 V706 H485 V735 H423 V762 H499 V792 H389 Z" />
+<path d="M525 649 H560 V738 Q560 764 581 764 Q605 764 605 738 V649 H640 V741 Q640 795 581 795 Q525 795 525 741 Z" />
+</g></g></svg>

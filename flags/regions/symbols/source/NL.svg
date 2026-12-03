@@ -1,20 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
-  <title>Netherlands · windmill</title>
-  <desc>A Dutch tower mill with a short roof, a flared millhouse and four leading-edge sails.</desc>
-  <path id="Tower" fill="#345681" d="M411 466h202l61 333q6 28-23 30H373q-29-2-23-30z"/>
-  <path id="Cap" fill="#2D405E" d="M367 501l97-119q48-57 96 0l97 119q15 19-9 19H376q-24 0-9-19z"/>
-  <path id="Doorway" fill="#FAEDCF" d="M478 829V738q0-35 34-35t34 35v91z"/>
-  <g id="Sails" fill="#BA414D">
-    <path d="M-26-16h52v-117h49v-190q0-10-10-10h-106q-10 0-10 10v181l25 42z" transform="translate(512 466) rotate(45)"/>
-    <path d="M-26-16h52v-117h49v-190q0-10-10-10h-106q-10 0-10 10v181l25 42z" transform="translate(512 466) rotate(135)"/>
-    <path d="M-26-16h52v-117h49v-190q0-10-10-10h-106q-10 0-10 10v181l25 42z" transform="translate(512 466) rotate(225)"/>
-    <path d="M-26-16h52v-117h49v-190q0-10-10-10h-106q-10 0-10 10v181l25 42z" transform="translate(512 466) rotate(315)"/>
-  </g>
-  <g id="Sail-cloth" fill="#F9E7D1">
-    <path d="M-10-291h53v119h-53z" transform="translate(512 466) rotate(45)"/>
-    <path d="M-10-291h53v119h-53z" transform="translate(512 466) rotate(135)"/>
-    <path d="M-10-291h53v119h-53z" transform="translate(512 466) rotate(225)"/>
-    <path d="M-10-291h53v119h-53z" transform="translate(512 466) rotate(315)"/>
-  </g>
-  <circle id="Hub" fill="#FCE7CF" cx="512" cy="466" r="42"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><defs><linearGradient id="NL-Tower-345681" gradientUnits="userSpaceOnUse" x1="0" y1="466" x2="0" y2="829"><stop offset="0" stop-color="#406089"/><stop offset=".55" stop-color="#345681"/><stop offset="1" stop-color="#284162"/></linearGradient></defs><defs><linearGradient id="NL-Cap-2D405E" gradientUnits="userSpaceOnUse" x1="0" y1="353" x2="0" y2="520"><stop offset="0" stop-color="#3A4B68"/><stop offset=".55" stop-color="#2D405E"/><stop offset="1" stop-color="#223147"/></linearGradient></defs><defs><linearGradient id="NL-Doorway-FAEDCF" gradientUnits="userSpaceOnUse" x1="0" y1="701" x2="0" y2="831"><stop offset="0" stop-color="#FAEED2"/><stop offset=".55" stop-color="#FAEDCF"/><stop offset="1" stop-color="#BEB49D"/></linearGradient></defs><defs><linearGradient id="NL-Sails-BA414D" gradientUnits="userSpaceOnUse" x1="0" y1="176" x2="0" y2="756"><stop offset="0" stop-color="#BE4C58"/><stop offset=".55" stop-color="#BA414D"/><stop offset="1" stop-color="#8D313B"/></linearGradient></defs><defs><linearGradient id="NL-Sail-cloth-F9E7D1" gradientUnits="userSpaceOnUse" x1="0" y1="230" x2="0" y2="702"><stop offset="0" stop-color="#F9E8D4"/><stop offset=".55" stop-color="#F9E7D1"/><stop offset="1" stop-color="#BDB09F"/></linearGradient></defs><defs><linearGradient id="NL-Hub-FCE7CF" gradientUnits="userSpaceOnUse" x1="0" y1="424" x2="0" y2="508"><stop offset="0" stop-color="#FCE8D2"/><stop offset=".55" stop-color="#FCE7CF"/><stop offset="1" stop-color="#C0B09D"/></linearGradient></defs><g transform="translate(512 512) scale(1.1908) translate(-512.0 -503.5)"><path id="Tower" fill="url(#NL-Tower-345681)" d="M411 466h202l61 333q6 28-23 30H373q-29-2-23-30z" /><path id="Cap" fill="url(#NL-Cap-2D405E)" d="M367 501l97-119q48-57 96 0l97 119q15 19-9 19H376q-24 0-9-19z" /><path id="Doorway" fill="url(#NL-Doorway-FAEDCF)" d="M478 829V738q0-35 34-35t34 35v91z" stroke="url(#NL-Doorway-FAEDCF)" stroke-width="4" stroke-linejoin="round" /><g id="Sails" fill="url(#NL-Sails-BA414D)" stroke="url(#NL-Sails-BA414D)" stroke-width="10" stroke-linejoin="round">
+    <path d="M-26-16h52v-117h49v-190q0-10-10-10h-106q-10 0-10 10v181l25 42z" transform="translate(512 466) rotate(45)" />
+    <path d="M-26-16h52v-117h49v-190q0-10-10-10h-106q-10 0-10 10v181l25 42z" transform="translate(512 466) rotate(135)" />
+    <path d="M-26-16h52v-117h49v-190q0-10-10-10h-106q-10 0-10 10v181l25 42z" transform="translate(512 466) rotate(225)" />
+    <path d="M-26-16h52v-117h49v-190q0-10-10-10h-106q-10 0-10 10v181l25 42z" transform="translate(512 466) rotate(315)" />
+  </g><g id="Sail-cloth" fill="url(#NL-Sail-cloth-F9E7D1)">
+    <path d="M-10-291h53v119h-53z" transform="translate(512 466) rotate(45)" />
+    <path d="M-10-291h53v119h-53z" transform="translate(512 466) rotate(135)" />
+    <path d="M-10-291h53v119h-53z" transform="translate(512 466) rotate(225)" />
+    <path d="M-10-291h53v119h-53z" transform="translate(512 466) rotate(315)" />
+  </g><circle id="Hub" fill="url(#NL-Hub-FCE7CF)" cx="512" cy="466" r="42" /></g></svg>

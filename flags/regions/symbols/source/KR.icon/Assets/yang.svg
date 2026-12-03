@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><defs><linearGradient id="KR-yang-D84450" gradientUnits="userSpaceOnUse" x1="0" y1="129" x2="0" y2="722"><stop offset="0" stop-color="#DA4F5A"/><stop offset=".55" stop-color="#D84450"/><stop offset="1" stop-color="#A4343D"/></linearGradient></defs><g transform="translate(512 512) scale(0.9922) translate(-512.0 -511.5)"><g id="taegeuk" transform="rotate(33.6900675 512 512)">
+    <path id="yang" fill="url(#KR-yang-D84450)" d="       M 130 512 A 382 382 0 0 1 894 512       A 191 191 0 0 0 512 512       A 191 191 0 0 1 130 512 Z" />
+  </g></g></svg>

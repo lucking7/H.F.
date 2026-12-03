@@ -1,7 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
-  <title>US</title>
-  <g transform="translate(220.000 359) scale(1.000000 1)" fill="none" stroke="#213E66" stroke-width="96" stroke-linecap="round" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><defs><linearGradient id="US-Letter-U-213E66" gradientUnits="userSpaceOnUse" x1="0" y1="301" x2="0" y2="723"><stop offset="0" stop-color="#2E4A6F"/><stop offset=".55" stop-color="#213E66"/><stop offset="1" stop-color="#192F4E"/></linearGradient></defs><defs><linearGradient id="US-Letter-S-213E66" gradientUnits="userSpaceOnUse" x1="0" y1="301" x2="0" y2="723"><stop offset="0" stop-color="#2E4A6F"/><stop offset=".55" stop-color="#213E66"/><stop offset="1" stop-color="#192F4E"/></linearGradient></defs><g transform="translate(512 512) scale(1.1143) translate(-512.0 -512.0)"><g transform="translate(220.000 359) scale(1.000000 1)" fill="none" stroke="url(#US-Letter-U-213E66)" stroke-width="115.2" stroke-linecap="round" stroke-linejoin="round">
     <path id="Letter-U" d="M0 0 V199 C0 267 42 306 111 306 C179 306 221 267 221 199 V0" transform="translate(0.000 0)" />
+    </g><g transform="translate(220.000 359) scale(1.000000 1)" fill="none" stroke="url(#US-Letter-S-213E66)" stroke-width="115.2" stroke-linecap="round" stroke-linejoin="round">
     <path id="Letter-S" d="M205 42 C176 13 149 0 106 0 C51 0 15 31 15 75 C15 118 45 137 113 153 C181 169 213 191 213 236 C213 282 174 306 113 306 C65 306 25 291 0 258" transform="translate(371.000 0)" />
-  </g>
-</svg>
+  </g></g></svg>

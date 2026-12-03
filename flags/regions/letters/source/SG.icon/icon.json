@@ -1,19 +1,30 @@
 {
-  "fill": {
-    "solid": "srgb:0.93333333,0.94117647,0.92941176,1.00000000"
-  },
+  "fill-specializations": [
+    {
+      "value": {
+        "linear-gradient": [
+          "srgb:0.99215686,0.99607843,0.99215686,1.00000000",
+          "srgb:0.81568627,0.83137255,0.81176471,1.00000000"
+        ]
+      }
+    },
+    {
+      "appearance": "dark",
+      "value": {
+        "linear-gradient": [
+          "srgb:0.25490196,0.26274510,0.25490196,1.00000000",
+          "srgb:0.12156863,0.12941176,0.12549020,1.00000000"
+        ]
+      }
+    }
+  ],
   "groups": [
     {
-      "name": "Artwork",
+      "name": "Letter G",
       "layers": [
         {
           "name": "Letter-G",
-          "image-name": "Artwork-02.svg",
-          "glass": true
-        },
-        {
-          "name": "Letter-S",
-          "image-name": "Artwork-01.svg",
+          "image-name": "Letter-G.svg",
           "glass": true
         }
       ],
@@ -21,7 +32,27 @@
       "specular": true,
       "shadow": {
         "kind": "neutral",
-        "opacity": 0.42
+        "opacity": 0.8
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
+    },
+    {
+      "name": "Letter S",
+      "layers": [
+        {
+          "name": "Letter-S",
+          "image-name": "Letter-S.svg",
+          "glass": true
+        }
+      ],
+      "lighting": "individual",
+      "specular": true,
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.8
       },
       "translucency": {
         "enabled": false,

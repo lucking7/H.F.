@@ -1,6 +1,8 @@
 # Regions and organizations
 
-Two macOS 26 icon sets for regional and organization labels. The shallow-relief collection includes nine symbols and ten colored letter icons. The 144 px PNGs have 7 px of transparent padding on each side. Use the 144 px catalogs for compact lists in Surge.
+Two macOS 26 icon sets for regional and organization labels: nine symbols and ten colored letter icons. Each Icon Composer project has a light-to-dark gradient plate and splits its artwork into two or three glass groups, ordered back to front, so the system lighting gives each layer its own highlight and shadow. The 144 px PNGs have 7 px of transparent padding on each side. Use the 144 px catalogs for compact lists in Surge.
+
+The Icon Composer projects in `symbols/source/` and `letters/source/` are the editable source. Run `python3 flags/regions/export.py` to export every icon, or pass codes and `--set symbols` or `--set letters` to export a subset. It needs Xcode's Icon Composer. The letter colors in `letters/palette.json` are the base colors; the exported letters shade from slightly lighter at the top to darker at the bottom.
 
 | Set | Subscriptions | Artwork and editable source |
 | --- | --- | --- |

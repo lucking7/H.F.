@@ -1,7 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
-  <title>EU</title>
-  <g transform="translate(228.000 355) scale(1.000000 1)" fill="none" stroke="#244D96" stroke-width="96" stroke-linecap="round" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><defs><linearGradient id="EU-Letter-E-244D96" gradientUnits="userSpaceOnUse" x1="0" y1="297" x2="0" y2="719"><stop offset="0" stop-color="#31589C"/><stop offset=".55" stop-color="#244D96"/><stop offset="1" stop-color="#1B3B72"/></linearGradient></defs><defs><linearGradient id="EU-Letter-U-244D96" gradientUnits="userSpaceOnUse" x1="0" y1="297" x2="0" y2="719"><stop offset="0" stop-color="#31589C"/><stop offset=".55" stop-color="#244D96"/><stop offset="1" stop-color="#1B3B72"/></linearGradient></defs><g transform="translate(512 512) scale(1.1404) translate(-512.0 -508.0)"><g transform="translate(228.000 355) scale(1.000000 1)" fill="none" stroke="url(#EU-Letter-E-244D96)" stroke-width="115.2" stroke-linecap="round" stroke-linejoin="round">
     <path id="Letter-E" d="M192 0 H0 V306 H192 M0 150 H160" transform="translate(0.000 0)" />
+    </g><g transform="translate(228.000 355) scale(1.000000 1)" fill="none" stroke="url(#EU-Letter-U-244D96)" stroke-width="115.2" stroke-linecap="round" stroke-linejoin="round">
     <path id="Letter-U" d="M0 0 V199 C0 267 42 306 111 306 C179 306 221 267 221 199 V0" transform="translate(347.000 0)" />
-  </g>
-</svg>
+  </g></g></svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><defs><linearGradient id="NL-Sails-BA414D" gradientUnits="userSpaceOnUse" x1="0" y1="176" x2="0" y2="756"><stop offset="0" stop-color="#BE4C58"/><stop offset=".55" stop-color="#BA414D"/><stop offset="1" stop-color="#8D313B"/></linearGradient></defs><g transform="translate(512 512) scale(1.1908) translate(-512.0 -503.5)"><g id="Sails" fill="url(#NL-Sails-BA414D)" stroke="url(#NL-Sails-BA414D)" stroke-width="10" stroke-linejoin="round">
+    <path d="M-26-16h52v-117h49v-190q0-10-10-10h-106q-10 0-10 10v181l25 42z" transform="translate(512 466) rotate(45)" />
+    <path d="M-26-16h52v-117h49v-190q0-10-10-10h-106q-10 0-10 10v181l25 42z" transform="translate(512 466) rotate(135)" />
+    <path d="M-26-16h52v-117h49v-190q0-10-10-10h-106q-10 0-10 10v181l25 42z" transform="translate(512 466) rotate(225)" />
+    <path d="M-26-16h52v-117h49v-190q0-10-10-10h-106q-10 0-10 10v181l25 42z" transform="translate(512 466) rotate(315)" />
+  </g></g></svg>
