@@ -747,6 +747,10 @@
       "url": "https://raw.githubusercontent.com/lucking7/H.F./main/flags/regions/symbols/png/EU.png"
     },
     {
+      "name": "HK (Symbol · 1024px)",
+      "url": "https://raw.githubusercontent.com/lucking7/H.F./main/flags/regions/symbols/png/HK.png"
+    },
+    {
       "name": "US (Symbol · 144px)",
       "url": "https://raw.githubusercontent.com/lucking7/H.F./main/flags/regions/symbols/144px/US.png"
     },
@@ -781,6 +785,10 @@
     {
       "name": "EU (Symbol · 144px)",
       "url": "https://raw.githubusercontent.com/lucking7/H.F./main/flags/regions/symbols/144px/EU.png"
+    },
+    {
+      "name": "HK (Symbol · 144px)",
+      "url": "https://raw.githubusercontent.com/lucking7/H.F./main/flags/regions/symbols/144px/HK.png"
     },
     {
       "name": "US (Letters · 1024px)",
