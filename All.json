@@ -1,27 +1,7 @@
 {
   "name": "LUCK's 全部图标 · 1024px",
-  "description": "Full-size artwork for apps, flags, regions, UI, and network policy groups.",
+  "description": "Full-size artwork for apps, flags, regions, and UI.",
   "icons": [
-    {
-      "name": "Proxy",
-      "url": "https://raw.githubusercontent.com/lucking7/H.F./main/signal/routing-policy/1024/proxy.png"
-    },
-    {
-      "name": "Star (1024px)",
-      "url": "https://raw.githubusercontent.com/lucking7/H.F./main/signal/routing-policy/1024/star.png"
-    },
-    {
-      "name": "Smart",
-      "url": "https://raw.githubusercontent.com/lucking7/H.F./main/signal/routing-policy/1024/smart.png"
-    },
-    {
-      "name": "Ponte",
-      "url": "https://raw.githubusercontent.com/lucking7/H.F./main/signal/routing-policy/1024/ponte.png"
-    },
-    {
-      "name": "AI",
-      "url": "https://raw.githubusercontent.com/lucking7/H.F./main/signal/routing-policy/1024/ai.png"
-    },
     {
       "name": "apple-3",
       "url": "https://raw.githubusercontent.com/lucking7/H.F./main/logo/apple/apple00003.png"
@@ -447,7 +427,7 @@
       "url": "https://raw.githubusercontent.com/lucking7/H.F./main/signal/magicsun.png"
     },
     {
-      "name": "star (UI)",
+      "name": "star",
       "url": "https://raw.githubusercontent.com/lucking7/H.F./main/signal/star.png"
     },
     {

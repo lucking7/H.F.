@@ -1,27 +1,7 @@
 {
   "name": "LUCK's 全部图标 · 144px",
-  "description": "144 px exports for apps, flags, regions, and network policy groups.",
+  "description": "144 px exports for apps, flags, and regions.",
   "icons": [
-    {
-      "name": "Proxy",
-      "url": "https://raw.githubusercontent.com/lucking7/H.F./main/signal/routing-policy/144/proxy.png"
-    },
-    {
-      "name": "Star",
-      "url": "https://raw.githubusercontent.com/lucking7/H.F./main/signal/routing-policy/144/star.png"
-    },
-    {
-      "name": "Smart",
-      "url": "https://raw.githubusercontent.com/lucking7/H.F./main/signal/routing-policy/144/smart.png"
-    },
-    {
-      "name": "Ponte",
-      "url": "https://raw.githubusercontent.com/lucking7/H.F./main/signal/routing-policy/144/ponte.png"
-    },
-    {
-      "name": "AI",
-      "url": "https://raw.githubusercontent.com/lucking7/H.F./main/signal/routing-policy/144/ai.png"
-    },
     {
       "name": "Claude",
       "url": "https://raw.githubusercontent.com/lucking7/H.F./main/logo/144px/claude00001.png"

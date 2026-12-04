@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the combined subscriptions for apps, flags, UI, and network policy groups.
+"""Build the combined subscriptions for apps, flags, regions, and UI.
 
 All.json holds the full-size artwork and All144px.json the 144 px exports, so a
 picker never shows the same icon twice at two sizes.
@@ -16,8 +16,6 @@ from urllib.parse import unquote
 ROOT = Path(__file__).resolve().parents[1]
 RAW_PREFIX = 'https://raw.githubusercontent.com/lucking7/H.F./main/'
 INDEXES = (
-    'Routing-Policy.json',
-    'Routing-Policy144px.json',
     'Apps.json',
     'Apps144px.json',
     'Flags.json',
@@ -36,9 +34,9 @@ REGION_SIZES = {'png': '1024px', '144px': '144px'}
 COMPACT_SIZE = 144
 EDITIONS = (
     ('All.json', "LUCK's 全部图标 · 1024px",
-     'Full-size artwork for apps, flags, regions, UI, and network policy groups.', False),
+     'Full-size artwork for apps, flags, regions, and UI.', False),
     ('All144px.json', "LUCK's 全部图标 · 144px",
-     '144 px exports for apps, flags, regions, and network policy groups.', True),
+     '144 px exports for apps, flags, and regions.', True),
 )
 
 
@@ -111,8 +109,6 @@ def labelled(icons_by_path):
         if base_counts[name.casefold()] > 1:
             category = path.split('/', 1)[0]
             qualifier = COLLECTION_LABELS[category]
-            if path.startswith('signal/routing-policy/'):
-                qualifier = f'{Path(path).parent.name}px'
             icon['name'] = f'{name} ({qualifier})'
 
     label_counts = Counter(icon['name'].casefold() for icon in icons_by_path.values())

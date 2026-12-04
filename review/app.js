@@ -1,7 +1,5 @@
 const indexes = [
   ["All144px.json", "综合订阅 · 144 px"],
-  ["Routing-Policy.json", "网络策略组"],
-  ["Routing-Policy144px.json", "网络策略组 · 144 px"],
   ["Apps.json", "应用与品牌"],
   ["Apps144px.json", "应用 · 144 px"],
   ["Flags.json", "旗帜"],
@@ -89,7 +87,7 @@ async function loadIndex([filename, title]) {
     const preview = path;
     const thumbnail = nativeFile
       ? `${nativeFile[1]}/144px/${nativeFile[2]}.png`
-      : preview.replace(/^signal\/routing-policy\/1024\//, "signal/routing-policy/144/");
+      : preview;
     return {
       name,
       path,
@@ -293,14 +291,6 @@ function updateResults({ retain = false } = {}) {
     ui["collection-info"].replaceChildren(link);
   } else {
     setText("collection-info", collection.filename || collection.info);
-  }
-  if (["Routing-Policy.json", "Routing-Policy144px.json"].includes(ui.collection.value)) {
-    const comparison = document.createElement("a");
-    comparison.href = assetUrl("signal/routing-policy/comparison.png");
-    comparison.target = "_blank";
-    comparison.rel = "noopener";
-    comparison.textContent = "新旧对照";
-    ui["collection-info"].append(" · ", comparison);
   }
   setText("empty-message", query ? "没有匹配的图标。试试其他名称或文件路径。" : "当前筛选下没有图标。");
   renderGrid();
