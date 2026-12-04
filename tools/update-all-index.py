@@ -1,8 +1,13 @@
 #!/usr/bin/env python3
-"""Build the combined subscription for apps, flags, UI, and network policy groups."""
+"""Build the combined subscriptions for apps, flags, UI, and network policy groups.
+
+All.json holds the full-size artwork and All144px.json the 144 px exports, so a
+picker never shows the same icon twice at two sizes.
+"""
 
 import json
 import re
+import struct
 from collections import Counter
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -28,6 +33,21 @@ INDEXES = (
 COLLECTION_LABELS = {'flags': 'Flags', 'logo': 'Apps', 'signal': 'UI'}
 REGION_LABELS = {'symbols': 'Symbol', 'letters': 'Letters'}
 REGION_SIZES = {'png': '1024px', '144px': '144px'}
+COMPACT_SIZE = 144
+EDITIONS = (
+    ('All.json', "LUCK's 全部图标 · 1024px",
+     'Full-size artwork for apps, flags, regions, UI, and network policy groups.', False),
+    ('All144px.json', "LUCK's 全部图标 · 144px",
+     '144 px exports for apps, flags, regions, and network policy groups.', True),
+)
+
+
+def image_width(path):
+    with open(ROOT / path, 'rb') as image:
+        header = image.read(24)
+    if header[:8] != b'\x89PNG\r\n\x1a\n':
+        raise ValueError(f'Not a PNG image: {path!r}')
+    return struct.unpack('>I', header[16:20])[0]
 
 
 def local_image_path(url):
@@ -52,7 +72,7 @@ def local_image_path(url):
     return path
 
 
-def combined_icons():
+def collected_icons():
     icons_by_path = {}
     for filename in INDEXES:
         source = json.loads((ROOT / filename).read_text(encoding='utf-8'))
@@ -72,7 +92,11 @@ def combined_icons():
             # Prefer the app title over the file-derived alias in Apps.json.
             if filename == 'Apps144px.json' and entry['name'].casefold() == f'{Path(path).stem.casefold()}-144px':
                 entry['name'] = name
+    return icons_by_path
 
+
+def labelled(icons_by_path):
+    icons_by_path = {path: dict(icon) for path, icon in icons_by_path.items()}
     for path, icon in icons_by_path.items():
         if path.startswith('logo/ai-glass/144px/'):
             # Keep the size visible when a narrow picker clips the label.
@@ -104,14 +128,9 @@ def combined_icons():
     return list(icons_by_path.values())
 
 
-def main():
-    icons = combined_icons()
-    catalog = {
-        'name': "LUCK's 全部图标",
-        'description': 'Apps, flags, UI, and network policy groups, with distinct styles and sizes.',
-        'icons': icons,
-    }
-    output = ROOT / 'All.json'
+def write_catalog(filename, name, description, icons):
+    catalog = {'name': name, 'description': description, 'icons': icons}
+    output = ROOT / filename
     content = (json.dumps(catalog, ensure_ascii=False, indent=2) + '\n').encode('utf-8')
     if not output.exists() or output.read_bytes() != content:
         with TemporaryDirectory(dir=ROOT) as directory:
@@ -119,6 +138,16 @@ def main():
             draft.write_bytes(content)
             draft.replace(output)
     print(f'{output.name}: {len(icons)} icons from {len(INDEXES)} indexes')
+
+
+def main():
+    icons_by_path = collected_icons()
+    for filename, name, description, compact in EDITIONS:
+        edition = {
+            path: icon for path, icon in icons_by_path.items()
+            if (image_width(path) <= COMPACT_SIZE) == compact
+        }
+        write_catalog(filename, name, description, labelled(edition))
 
 
 if __name__ == '__main__':

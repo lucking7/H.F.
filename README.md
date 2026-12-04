@@ -2,7 +2,7 @@
 
 ## Collections
 
-The [combined subscription](https://raw.githubusercontent.com/lucking7/H.F./main/All.json) covers apps, flags, regional artwork, UI, and network policy groups. [All.json](All.json) lists each image path once and keeps different sizes and styles. REX icons are available through the dedicated REX subscriptions below.
+Two combined subscriptions cover apps, flags, regional artwork, UI, and network policy groups. [All.json](https://raw.githubusercontent.com/lucking7/H.F./main/All.json) holds the full-size artwork, and [All144px.json](https://raw.githubusercontent.com/lucking7/H.F./main/All144px.json) holds the 144 px exports for compact lists such as Surge's icon picker. Each lists an image path once, so no icon appears twice at two sizes. Icons drawn only at full size, such as the rectangular flags and most brand logos, are only in `All.json`; the few drawn only at 144 px are only in `All144px.json`. REX icons are available through the dedicated REX subscriptions below.
 
 | Collection | Indexes | Artwork and sources |
 | --- | --- | --- |
@@ -17,13 +17,13 @@ The [combined subscription](https://raw.githubusercontent.com/lucking7/H.F./main
 
 Run `python3 -m http.server 8741 --bind 127.0.0.1` from the repository root and open [the local review page](http://127.0.0.1:8741/review/). It opens on the AI glass icons. Use the collection menu to browse the full library or open the [network policy group gallery](http://127.0.0.1:8741/review/?collection=Routing-Policy.json) directly. Review marks are saved in the current browser and can be exported as JSON.
 
-The [combined subscription view](http://127.0.0.1:8741/review/?collection=all) shows the names in `All.json`. Search also accepts names from the individual indexes.
+The [combined subscription view](http://127.0.0.1:8741/review/?collection=all) shows the names in `All.json`, and [the 144 px view](http://127.0.0.1:8741/review/?collection=All144px.json) those in `All144px.json`. Search also accepts names from the individual indexes.
 
 ## Rebuilding collections
 
 Follow the [ink collection guide](signal/ink/README.md) to render its images and update its index. Then run `python3 tools/update-ui-index.py` from the repository root to add new ink images to the combined UI index.
 
-After changing a collection index, run `python3 tools/update-all-index.py` to refresh `All.json`. The generator checks that every URL resolves to an image file in the working tree before replacing the combined index.
+After changing a collection index, run `python3 tools/update-all-index.py` to refresh `All.json` and `All144px.json`. The generator sorts each image by its width, checks that every URL resolves to an image file in the working tree, and only then replaces the combined indexes.
 
 ---
 

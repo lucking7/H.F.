@@ -1,4 +1,5 @@
 const indexes = [
+  ["All144px.json", "综合订阅 · 144 px"],
   ["Routing-Policy.json", "网络策略组"],
   ["Routing-Policy144px.json", "网络策略组 · 144 px"],
   ["Apps.json", "应用与品牌"],
@@ -389,7 +390,7 @@ async function start() {
   const controls = [ui.collection, ui.search, ui.filter];
   for (const control of controls) control.disabled = true;
   try {
-    const catalogs = [["All.json", "综合订阅"], ...indexes];
+    const catalogs = [["All.json", "综合订阅 · 1024 px"], ...indexes];
     const loadedCatalogs = [];
     const batchSize = 4;
     for (let offset = 0; offset < catalogs.length; offset += batchSize) {
