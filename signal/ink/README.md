@@ -1,19 +1,23 @@
 # Ink hand-drawn collection
 
-[UI-Handdrawn-Ink.json](../../UI-Handdrawn-Ink.json) contains ten original decorative black-ink images and fourteen new drawings.
+The Ink subscription contains ten decorative PNGs and fourteen original vector drawings. [Subscribe to Ink](../../UI-Handdrawn-Ink.json)
 
-## Preserved originals
+## Artwork
 
-The original `astrology`, `astronomy`, `brightstar1`, `brightstar2`, `crystal`, `magic`, `magiccard`, `magicsun`, `star` and `stars` PNGs remain byte-identical at `signal/`. They are existing repository assets; no new authorship or vector source is claimed for them.
+The original PNGs are kept at their existing `signal/` paths. Their Git history records when they entered the repository. The original artists and source pages are still unknown. [Provenance and redesign review](REVIEW.md)
 
-[本轮复核与前后对照](REVIEW.md)
-
-## Extensions
-
-The fourteen drawings use pure black ink on the same paper tile and drop shadow as the originals. Solid masses come from tapered brush strokes (thick in the middle, pointed at both ends), solid arrowheads and filled starbursts, so their ink weight sits close to the originals with solid areas, such as crystal and magiccard. Each drawing is scaled and shifted so the centre of its outline falls where the originals' does. Download and Upload show a heavy arrow falling into or rising from an open hand, drawn the way magic and magicsun draw hands. Proxy is an arrow passing through a hollow ring around a solid star, and Game is a hand-inked gamepad. Each drawing keeps one or two small decorative stars. The drawings are original SVG artwork, not traced copies of the supplied photographs or regular geometric line icons.
-
-Subjects: Smart, Auto, Direct, Proxy, Fallback, Load Balance, Protection, Speed, Search, Download, Upload, Cloud, AI and Game. New exports are 1024px and 128px with transparent outer corners. The ten old files retain their original sizes and URLs.
+The fourteen drawings share a paper tile and use solid black shapes alongside fine pen strokes. The redraws include a relay arrow through a crescent gate for Proxy, a faceted lightning bolt for Speed, and paired stars and arrows for Download and Upload. The SVGs live in `source/`, with transparent-corner PNGs in `128/` and `1024/`.
 
 ![24 ink-style icons](preview.png)
 
-Run `python3 signal/ink/scripts/build.py` to write the fourteen SVGs in `source/`, `manifest.json` and the index. Then run `node signal/ink/scripts/render.cjs` to export the 1024px and 128px PNGs; it uses `sharp` when installed and `rsvg-convert` otherwise. Both render through librsvg and agree within one colour level. `node signal/ink/scripts/preview.cjs` rebuilds `preview.png` and `preview-small.png` and needs `sharp`. Only the fourteen new drawings are regenerated; the original ten raster files are never overwritten by these scripts.
+## Rebuild
+
+Run these commands from the repository root. The first writes the SVGs, manifest and dedicated subscription. The second exports the PNGs using `sharp` or `rsvg-convert`. The preview command requires `sharp`.
+
+```sh
+python3 signal/ink/scripts/build.py
+node signal/ink/scripts/render.cjs
+node signal/ink/scripts/preview.cjs
+python3 tools/update-ui-index.py
+python3 tools/update-all-index.py
+```

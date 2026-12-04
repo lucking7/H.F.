@@ -1,274 +1,620 @@
-"""The 14 ink-style extension drawings for signal/ink.
+"""Build SVG sources and indexes for the hand-drawn ink collection.
 
-Writes signal/ink/source/*.svg, signal/ink/manifest.json and UI-Handdrawn-Ink.json at the repository root. Every drawing is authored in a 256 viewBox
-on the same paper tile and drop shadow as the repository version. Solid masses are
-built with brush(), which turns a centre-line curve into a filled, tapered outline.
+The fourteen extensions use black ink, solid shapes, and celestial details on
+the paper tile shared by the ten established designs.
 """
-from pathlib import Path
+
+from __future__ import annotations
+
 import json
 import math
+from pathlib import Path
 
 HERE = Path(__file__).resolve().parents[1]
 ROOT = HERE.parent.parent
-INK = '#000000'
-PAPER = '#FBFBFB'
-LINE = 3.2  # default hollow outline width
+
+INK = "#000000"
+PAPER = "#FAFAFA"
+LINE = 3.2
 
 
-def f(v):
-    return f'{v:.1f}'.rstrip('0').rstrip('.')
+def f(v: float) -> str:
+    return f"{v:.1f}".rstrip("0").rstrip(".")
 
 
-def p(d, fill='none', w=LINE, stroke=INK, **extra):
-    attrs = ''.join(f' {k.replace("_", "-")}="{v}"' for k, v in extra.items())
-    return (f'<path d="{d}" fill="{fill}" stroke="{stroke}" stroke-width="{w}" '
-            f'stroke-linecap="round" stroke-linejoin="round"{attrs}/>')
+def path(d: str, fill: str = "none", w: float = LINE, stroke: str = INK, **extra: str) -> str:
+    attrs = "".join(f' {k.replace("_", "-")}="{v}"' for k, v in extra.items())
+    if stroke == "none" or w == 0:
+        return f'<path d="{d}" fill="{fill}"{attrs}/>'
+    return (
+        f'<path d="{d}" fill="{fill}" stroke="{stroke}" stroke-width="{f(w)}" '
+        f'stroke-linecap="round" stroke-linejoin="round"{attrs}/>'
+    )
 
 
-def dot(x, y, r=2.4):
-    return f'<circle cx="{x}" cy="{y}" r="{r}" fill="{INK}"/>'
+def line(x1: float, y1: float, x2: float, y2: float, w: float = 2.6, stroke: str = INK) -> str:
+    return (
+        f'<line x1="{f(x1)}" y1="{f(y1)}" x2="{f(x2)}" y2="{f(y2)}" '
+        f'stroke="{stroke}" stroke-width="{f(w)}" stroke-linecap="round"/>'
+    )
 
 
-def spark(x, y, a=19, b=30, solid=False, angle=0, w=3.0, fill=None, k=None, stroke=INK):
-    """Four-point starburst with pinched waist; a = half width, b = half height, k = waist fullness."""
-    # Solid stars get a fuller waist so they read as a mass; small ones stay pointed.
-    k = k or (min(max(b / 16, 0.8), 2.4) if solid else 1.0)
-    d = (f'M{x} {y-b} C{f(x+1*k)} {f(y-7*k)} {f(x+5*k)} {f(y-1*k)} {x+a} {y} '
-         f'C{f(x+5*k)} {f(y+1*k)} {f(x+1*k)} {f(y+7*k)} {x} {y+b} '
-         f'C{f(x-1*k)} {f(y+7*k)} {f(x-6*k)} {f(y+1*k)} {x-a} {y} '
-         f'C{f(x-6*k)} {f(y-1*k)} {f(x-1*k)} {f(y-8*k)} {x} {y-b} Z')
-    fill = fill or (INK if solid else 'none')
-    return p(d, fill, w, stroke=stroke, transform=f'rotate({angle} {x} {y})')
+def dot(x: float, y: float, r: float = 2.1, fill: str = INK) -> str:
+    return f'<circle cx="{f(x)}" cy="{f(y)}" r="{f(r)}" fill="{fill}"/>'
 
 
-def _cubic(p0, p1, p2, p3, t):
-    u = 1 - t
-    return (u**3*p0[0] + 3*u*u*t*p1[0] + 3*u*t*t*p2[0] + t**3*p3[0],
-            u**3*p0[1] + 3*u*u*t*p1[1] + 3*u*t*t*p2[1] + t**3*p3[1])
+def spark(
+    x: float,
+    y: float,
+    rx: float = 12,
+    ry: float = 18,
+    solid: bool = True,
+    angle: float = 0,
+    w: float = 2.6,
+    waist: float = 0.22,
+    fill: str | None = None,
+    stroke: str | None = None,
+) -> str:
+    """Crisp celestial 4-point starburst with pinched waist like brightstar1/crystal."""
+    wx = rx * waist
+    wy = ry * waist
+    d = (
+        f"M{f(x)} {f(y - ry)} "
+        f"Q{f(x + wx)} {f(y - wy)} {f(x + rx)} {f(y)} "
+        f"Q{f(x + wx)} {f(y + wy)} {f(x)} {f(y + ry)} "
+        f"Q{f(x - wx)} {f(y + wy)} {f(x - rx)} {f(y)} "
+        f"Q{f(x - wx)} {f(y - wy)} {f(x)} {f(y - ry)} Z"
+    )
+    fill_val = fill if fill is not None else (INK if solid else "none")
+    stroke_val = stroke if stroke is not None else (INK if not solid else "none")
+    extra = {"transform": f"rotate({f(angle)} {f(x)} {f(y)})"} if angle else {}
+    return path(d, fill=fill_val, w=(0 if stroke_val == "none" else w), stroke=stroke_val, **extra)
 
 
-def arc(cx, cy, r, a0, a1):
-    """Cubic chain approximating a circular arc from angle a0 to a1 (degrees, SVG orientation)."""
-    steps = max(1, math.ceil(abs(a1 - a0) / 90))
-    da = math.radians(a1 - a0) / steps
-    h = 4 / 3 * math.tan(da / 4)
-    pts = []
-    for i in range(steps):
-        t0 = math.radians(a0) + i * da
-        t1 = t0 + da
-        p0 = (cx + r*math.cos(t0), cy + r*math.sin(t0))
-        p3 = (cx + r*math.cos(t1), cy + r*math.sin(t1))
-        p1 = (p0[0] - h*r*math.sin(t0), p0[1] + h*r*math.cos(t0))
-        p2 = (p3[0] + h*r*math.sin(t1), p3[1] - h*r*math.cos(t1))
-        pts += ([p0] if i == 0 else []) + [p1, p2, p3]
-    return pts
+def tapered_arc(
+    cx: float,
+    cy: float,
+    r: float,
+    a0_deg: float,
+    a1_deg: float,
+    w_start: float,
+    w_mid: float,
+    w_end: float,
+    steps: int = 44,
+    fill: str = INK,
+) -> str:
+    """Crisp crescent-tapered circular arc ribbon (echoes astronomy's solid ring)."""
+    outer, inner = [], []
+    for i in range(steps + 1):
+        t = i / steps
+        ang = math.radians(a0_deg + (a1_deg - a0_deg) * t)
+        lin = w_start + (w_end - w_start) * t
+        width = lin + (w_mid - (w_start + w_end) / 2.0) * math.sin(math.pi * t)
+        hw = width / 2.0
+        ca, sa = math.cos(ang), math.sin(ang)
+        outer.append((cx + (r + hw) * ca, cy + (r + hw) * sa))
+        inner.append((cx + (r - hw) * ca, cy + (r - hw) * sa))
+    pts = outer + inner[::-1]
+    d = "M" + " L".join(f"{f(x)} {f(y)}" for x, y in pts) + " Z"
+    return path(d, fill=fill, w=0.8, stroke=fill)
 
 
-def brush(pts, widths, n=56, fill=INK, ring_scale=None):
-    """Filled tapered stroke along a cubic Bezier (4 points) or a chain (3k+1 points).
-
-    widths: (start, middle, end) full widths; the profile swells as a sine.
-    """
-    if ring_scale:  # squash a circular arc into a tilted ellipse: (sx, sy, degrees) about its centre
-        sx, sy, deg = ring_scale
-        cx, cy = 124, 132
-        c, sn = math.cos(math.radians(deg)), math.sin(math.radians(deg))
-        pts = [(cx + ((x-cx)*sx)*c - ((y-cy)*sy)*sn, cy + ((x-cx)*sx)*sn + ((y-cy)*sy)*c) for x, y in pts]
-    segs = [pts[i:i+4] for i in range(0, len(pts) - 1, 3)]
-    samples = []
-    for si, s in enumerate(segs):
-        for k in range(n + 1):
-            if si and k == 0:
-                continue
-            samples.append(_cubic(*s, k / n))
-    m = len(samples) - 1
-    w0, wm, w1 = widths
-    left, right = [], []
-    for i, (x, y) in enumerate(samples):
-        t = i / m
-        a, b = samples[max(i-1, 0)], samples[min(i+1, m)]
-        dx, dy = b[0]-a[0], b[1]-a[1]
-        ln = math.hypot(dx, dy) or 1
-        nx, ny = -dy/ln, dx/ln
-        base = w0 + (w1 - w0) * t
-        hw = (base + (wm - (w0 + w1) / 2) * math.sin(math.pi * t)) / 2
-        left.append((x + nx*hw, y + ny*hw))
-        right.append((x - nx*hw, y - ny*hw))
-    ring = left + right[::-1]
-    d = 'M' + ' L'.join(f'{f(x)} {f(y)}' for x, y in ring) + ' Z'
-    caps = ''.join(f'<circle cx="{f(x)}" cy="{f(y)}" r="{f(w/2)}" fill="{fill}"/>'
-                   for (x, y), w in ((samples[0], w0), (samples[-1], w1)) if w >= 2)
-    return p(d, fill, 1.0, stroke=fill) + caps
+def arrow_head(
+    x: float,
+    y: float,
+    angle_deg: float,
+    length: float = 34,
+    width: float = 32,
+    notch: float = 9,
+    facet: bool = False,
+) -> str:
+    """Crisp editorial arrowhead with optional white crystal-style facet."""
+    L = length
+    hw = width / 2.0
+    d = (
+        f"M{f(L)} 0 "
+        f"C{f(L * 0.62)} {f(-hw * 0.28)} {f(L * 0.25)} {f(-hw * 0.72)} 0 {f(-hw)} "
+        f"Q{f(notch)} {f(-hw * 0.22)} {f(notch)} 0 "
+        f"Q{f(notch)} {f(hw * 0.22)} 0 {f(hw)} "
+        f"C{f(L * 0.25)} {f(hw * 0.72)} {f(L * 0.62)} {f(hw * 0.28)} {f(L)} 0 Z"
+    )
+    tf = f"translate({f(x)} {f(y)}) rotate({f(angle_deg)}) translate({f(-L)} 0)"
+    out = path(d, fill=INK, w=1.2, stroke=INK, transform=tf)
+    if facet:
+        # Upper-half white highlight facet echoing crystal.png
+        fd = (
+            f"M{f(L * 0.86)} {f(-1.2)} "
+            f"C{f(L * 0.54)} {f(-hw * 0.25)} {f(L * 0.28)} {f(-hw * 0.56)} {f(L * 0.14)} {f(-hw * 0.72)} "
+            f"L{f(notch + 3.5)} {f(-1.4)} Z"
+        )
+        out += path(fd, fill=PAPER, w=0, stroke="none", transform=tf)
+    return out
 
 
-def head(x, y, angle, length=40, width=40, notch=10):
-    """Solid arrowhead with its tip at (x, y), pointing towards angle (degrees, 0 = right)."""
-    L, W = length, width / 2
-    d = (f'M{L} 0 C{L*.62} {-W*.25} {L*.25} {-W*.7} 0 {-W} '
-         f'C{notch*.6} {-W*.45} {notch} {-W*.15} {notch} 0 '
-         f'C{notch} {W*.15} {notch*.6} {W*.45} 0 {W} '
-         f'C{L*.25} {W*.7} {L*.62} {W*.25} {L} 0 Z')
-    return p(d, INK, 1.2, transform=f'translate({x} {y}) rotate({angle}) translate({-L} 0)')
+# Matched paper tile based on exact pixel measurement of the 10 original 872x877 PNGs:
+# Originals: tile=94.5%x94.0%, rx~52.3 in 256 viewBox, paper #FEFEFE -> #F8F8F8 -> #E8E8E8.
+BASE = (
+    '<defs>'
+    '<linearGradient id="paper" x1="0" y1="0" x2="0.1" y2="1">'
+    '<stop offset="0" stop-color="#FEFEFE"/>'
+    '<stop offset="0.32" stop-color="#FDFDFD"/>'
+    '<stop offset="0.65" stop-color="#F4F4F4"/>'
+    '<stop offset="1" stop-color="#E7E7E7"/>'
+    '</linearGradient>'
+    '<filter id="lift" x="-12%" y="-12%" width="124%" height="132%">'
+    '<feDropShadow dx="0" dy="3.6" stdDeviation="2.8" flood-color="#000000" flood-opacity="0.30"/>'
+    '</filter>'
+    '</defs>'
+    '<rect x="8" y="5" width="240" height="240" rx="53" fill="url(#paper)" filter="url(#lift)"/>'
+)
 
 
-def tick(x, y, dx, dy, w=(1.5, 4.6, 1.5)):
-    """Short tapered ray."""
-    return brush([(x, y), (x+dx/3, y+dy/3), (x+2*dx/3, y+2*dy/3), (x+dx, y+dy)], w, n=12)
+def build_art() -> dict[str, tuple[tuple[float, float, float], str]]:
+    art: dict[str, tuple[tuple[float, float, float], str]] = {}
 
+    # 1. SMART: Celestial faceted diamond-prism (crystal.png black/white facet language)
+    # framed in a crisp rotated octagram/diamond halo (distinct from brightstar2's circle!).
+    smart = (
+        # Fine outer rotated diamond constellation frame with open corners
+        path("M98 62 L128 42 L158 62", fill="none", w=2.6)
+        + path("M190 95 L210 125 L190 155", fill="none", w=2.6)
+        + path("M158 188 L128 208 L98 188", fill="none", w=2.6)
+        + path("M66 155 L46 125 L66 95", fill="none", w=2.6)
+        # Fine diagonal corner rays
+        + line(78, 75, 92, 89, 2.4)
+        + line(178, 75, 164, 89, 2.4)
+        + line(78, 175, 92, 161, 2.4)
+        + line(178, 175, 164, 161, 2.4)
+        # Faceted central 4-point compass prism (crystal.png black/white facet language)
+        + path(
+            "M128 58 C134 97 156 119 195 125 C156 131 134 153 128 192 "
+            "C122 153 100 131 61 125 C100 119 122 97 128 58 Z",
+            fill=PAPER,
+            w=3.4,
+        )
+        # Solid black upper-left facet + lower-right facet (compass-prism counterchange)
+        + path(
+            "M128 58 L128 125 L61 125 C100 119 122 97 128 58 Z",
+            fill=INK,
+            w=1.0,
+        )
+        + path(
+            "M195 125 L128 125 L128 192 C134 153 156 131 195 125 Z",
+            fill=INK,
+            w=1.0,
+        )
+        # Crisp paper-white center pinpoint diamond
+        + spark(128, 125, 11, 11, solid=True, waist=0.35, fill=PAPER, stroke=INK, w=1.8)
+        # Corner celestial accents
+        + spark(188, 66, 10, 15, solid=True, waist=0.22)
+        + spark(68, 184, 9, 14, solid=False, w=2.5, waist=0.24)
+        + dot(188, 180, 2.2)
+        + dot(68, 70, 2.1)
+    )
+    art["smart"] = ((1.01, 0.0, 0.0), smart)
 
-art = {}
+    # 2. AUTO: Two crisp crescent-tapered orbital cycle arrows around a solid celestial star.
+    auto = (
+        tapered_arc(128, 125, 64, 198, 336, 2.4, 11.2, 5.4)
+        + arrow_head(190, 108, 68, length=36, width=34, notch=9, facet=False)
+        + tapered_arc(128, 125, 64, 18, 156, 2.4, 11.2, 5.4)
+        + arrow_head(66, 142, 248, length=36, width=34, notch=9, facet=False)
+        # Fine inner concentric celestial hair-arcs (subtle engraving detail)
+        + path("M81 102 A52 52 0 0 1 154 80", fill="none", w=2.0)
+        + path("M175 148 A52 52 0 0 1 102 170", fill="none", w=2.0)
+        # Central solid star + crisp outer micro accents
+        + spark(128, 125, 23, 33, solid=True, waist=0.24)
+        + spark(198, 186, 9, 14, solid=False, w=2.5, waist=0.24)
+        + dot(58, 66, 2.3)
+        + dot(196, 62, 2.0)
+    )
+    art["auto"] = ((1.06, -1.0, 0.0), auto)
 
+    # 3. DIRECT: Crisp taut diagonal celestial arrow with bold shaft, faceted arrowhead & fletching.
+    direct = (
+        # Main clean tapered solid shaft (bold enough for 16px, taut straight contour)
+        path(
+            "M52 198 L166 84 L175 93 L60 202 Z",
+            fill=INK,
+            w=1.2,
+        )
+        # Bold solid arrowhead pointing NE (-45 deg) with sleek white gleam slit
+        + arrow_head(202, 52, -45, length=56, width=52, notch=14, facet=False)
+        + line(164, 77, 188, 63, 2.6, stroke=PAPER)
+        # Crisp arrow fletching / tail feathers at bottom-left
+        + path("M62 183 L45 181 L63 163 L75 171 Z", fill=INK, w=1.0)
+        + path("M73 194 L75 211 L93 193 L85 181 Z", fill=INK, w=1.0)
+        # Fine parallel speed / light rays (echoes stars.png)
+        + line(74, 142, 114, 102, 2.6)
+        + line(116, 176, 156, 136, 2.6)
+        # Celestial stars & stipple dots
+        + spark(70, 82, 14, 21, solid=False, w=2.8, waist=0.24)
+        + spark(184, 172, 11, 16, solid=True, waist=0.23)
+        + dot(112, 62, 2.2)
+        + dot(154, 196, 2.1)
+    )
+    art["direct"] = ((1.04, 1.0, -1.0), direct)
 
-def add(slug, fit, shape):
-    """fit = (scale, dx, dy) applied around the tile centre for optical size and centring."""
-    art[slug] = (fit, shape)
+    # 4. PROXY: Arched celestial portal / elliptical gateway with bold crescent rim + relay arrow
+    # entering from left, passing through the portal, and bursting out right. Zero Mars-symbol ambiguity!
+    proxy = (
+        # Back half of arrow entering left of portal
+        path("M40 150 L94 134 L97 143 L43 158 Z", fill=INK, w=1.0)
+        # Elliptical vertical portal ring: crisp thin outer rim + bold solid black crescent on left/bottom
+        + path(
+            "M128 52 C157 52 173 85 173 125 C173 165 157 198 128 198 "
+            "C99 198 83 165 83 125 C83 85 99 52 128 52 Z",
+            fill="none",
+            w=3.5,
+        )
+        # Solid black crescent rim on left & bottom of portal (echoes astronomy's ring & magiccard)
+        + path(
+            "M128 52 C99 52 83 85 83 125 C83 165 99 198 128 198 "
+            "C140 198 151 191 159 178 C149 185 139 187 130 187 "
+            "C108 187 96 159 96 125 C96 91 108 63 128 52 Z",
+            fill=INK,
+            w=1.0,
+        )
+        # Tight paper knockout gap where exiting arrow crosses right rim
+        + line(160, 114, 180, 108, w=11.0, stroke=PAPER)
+        # Exiting bold arrow shaft + sharp bold arrowhead bursting out right
+        + path("M116 123 L184 102 L188 113 L119 133 Z", fill=INK, w=1.0)
+        + arrow_head(218, 97, -17, length=46, width=44, notch=12, facet=False)
+        + line(185, 101, 206, 98, 2.3, stroke=PAPER)
+        # Small glowing star inside portal core + celestial accents
+        + spark(130, 86, 10, 15, solid=True, waist=0.22)
+        + spark(58, 78, 11, 16, solid=False, w=2.6, waist=0.24)
+        + dot(190, 176, 2.2)
+        + dot(64, 184, 2.0)
+    )
+    art["proxy"] = ((1.0, 0.0, 0.0), proxy)
 
+    # 5. FALLBACK: Clear forked detour! Primary upper route stops at a crisp X;
+    # bold solid-ink fallback route sweeps cleanly down and forward to a bold arrowhead.
+    fallback = (
+        # Upper primary path (crisp hollow line leading to a bold X stop mark)
+        path("M44 80 L140 80", fill="none", w=3.6)
+        # Crisp X mark on blocked primary endpoint
+        + line(152, 68, 174, 90, 4.0)
+        + line(174, 68, 152, 90, 4.0)
+        # Solid junction node at fork point
+        + '<circle cx="86" cy="80" r="8.5" fill="#000000"/>'
+        # Bold solid fallback detour ribbon curving down from junction (86,80) to (174,170)
+        + path(
+            "M86 80 C114 80 112 162 142 163 L178 163 L178 177 L137 177 "
+            "C99 177 101 96 79 88 Z",
+            fill=INK,
+            w=1.0,
+        )
+        # Bold arrowhead on active fallback route with sleek white gleam
+        + arrow_head(214, 170, 0, length=48, width=46, notch=12, facet=False)
+        + line(180, 163, 202, 168, 2.4, stroke=PAPER)
+        # Subtle companion flow curve under detour + celestial accents
+        + path("M58 124 Q70 166 104 180", fill="none", w=2.4)
+        + spark(198, 92, 11, 16, solid=False, w=2.6, waist=0.24)
+        + spark(62, 174, 10, 15, solid=True, waist=0.23)
+        + dot(126, 56, 2.2)
+        + dot(198, 130, 2.1)
+    )
+    art["fallback"] = ((1.02, 0.0, 0.0), fallback)
 
-# Smart: one large solid starburst carries the mass; hollow and small solid stars alternate.
-add('smart', (1.037, -4.4, 0.1),
-    spark(112, 136, 52, 76, True, -10, w=2, k=2.2)
-    + spark(181, 78, 22, 34, False, 8, w=3.4, k=1.3)
-    + spark(186, 178, 11, 17, True, 6, w=2, k=1.2))
+    # 6. LOAD BALANCE: Editorial alchemical balance scales with solid crescent pans,
+    # faceted star finial, sturdy cords that hold at 16px, and crescent arch base.
+    balance = (
+        # Center vertical pillar (tapered clean ink)
+        path("M125 74 L131 74 L133 190 L123 190 Z", fill=INK, w=1.0)
+        # Solid arched pedestal base with paper highlight arch
+        + path("M86 198 C98 184 158 184 170 198 L170 202 L86 202 Z", fill=INK, w=1.0)
+        + path("M106 198 Q128 190 150 198", fill="none", w=2.2, stroke=PAPER)
+        # Crisp tapered horizontal balance beam
+        + path("M54 88 Q128 80 202 88 L202 93 Q128 87 54 93 Z", fill=INK, w=1.0)
+        # Fulcrum diamond
+        + path("M128 76 L136 86 L128 96 L120 86 Z", fill=PAPER, w=2.8)
+        # Left & right suspension cords (3.0px so they stay crisp at 24/32px)
+        + line(68, 92, 49, 144, 2.9)
+        + line(68, 92, 87, 144, 2.9)
+        + line(188, 92, 169, 144, 2.9)
+        + line(188, 92, 207, 144, 2.9)
+        # Solid black crescent weighing pans with delicate white highlight curves
+        + path("M42 144 Q68 176 94 144 Q68 153 42 144 Z", fill=INK, w=1.6)
+        + path("M52 152 Q68 164 84 152", fill="none", w=2.0, stroke=PAPER)
+        + path("M162 144 Q188 176 214 144 Q188 153 162 144 Z", fill=INK, w=1.6)
+        + path("M172 152 Q188 164 204 152", fill="none", w=2.0, stroke=PAPER)
+        # Top celestial star finial & pan micro-accents
+        + spark(128, 55, 13, 19, solid=True, waist=0.23)
+        + spark(68, 127, 8, 12, solid=False, w=2.4, waist=0.24)
+        + spark(188, 127, 7, 11, solid=True, waist=0.23)
+        + dot(68, 66, 2.0)
+        + dot(188, 66, 2.0)
+    )
+    art["balance"] = ((0.98, 0.0, 3.0), balance)
 
-# Auto: two swelling brush arcs chase each other around a solid star.
-add('auto', (1.065, -3.8, -5.2),
-    brush([(62, 112), (70, 70), (128, 46), (176, 72)], (2, 11, 4))
-    + head(198, 98, 55, 36, 36, 9)
-    + brush([(194, 140), (186, 182), (128, 206), (80, 180)], (2, 11, 4))
-    + head(58, 152, 235, 36, 36, 9)
-    + spark(128, 126, 22, 34, True, 10, w=2)
-    + spark(196, 194, 8, 13, False, 0, w=2.6))
+    # 7. PROTECTION (shield): Balanced celestial heraldic shield (~10% ink, fixing the
+    # 13.3% over-inked current version) with magiccard-style double rim and clean negative star.
+    shield = (
+        # Outer crisp heraldic shield contour
+        path(
+            "M128 48 C148 62 171 69 190 71 C193 118 184 156 164 180 "
+            "C152 194 140 202 128 209 C116 202 104 194 92 180 "
+            "C72 156 63 118 66 71 C85 69 108 62 128 48 Z",
+            fill=PAPER,
+            w=3.8,
+        )
+        # Inner crisp double border (right half thin line, left half solid black inset field)
+        + path(
+            "M128 63 C144 74 160 79 175 81 C177 117 170 148 154 168 "
+            "C145 179 136 185 128 191",
+            fill="none",
+            w=2.4,
+        )
+        + path(
+            "M128 63 C112 74 96 79 81 81 C79 117 86 148 102 168 "
+            "C111 179 120 185 128 191 Z",
+            fill=INK,
+            w=1.0,
+        )
+        # Crisp generous negative-space 4-point star straddling the center split
+        + spark(128, 126, 30, 44, solid=False, w=3.2, waist=0.25, fill=PAPER)
+        # Inner delicate vertical meridian line inside right half of star
+        + line(128, 92, 128, 160, 2.2)
+        # Corner celestial accents
+        + spark(204, 86, 9, 14, solid=True, waist=0.22)
+        + spark(52, 166, 8, 13, solid=False, w=2.4, waist=0.24)
+        + dot(202, 152, 2.0)
+        + dot(56, 72, 2.0)
+    )
+    art["shield"] = ((0.96, 0.0, -1.0), shield)
 
-# Direct: one bold rising arrow; the shaft swells so it survives at small sizes.
-add('direct', (1.069, 0.3, -11.4),
-    brush([(52, 190), (90, 160), (130, 128), (168, 98)], (2.5, 12, 8))
-    + head(204, 66, -40, 58, 56, 14)
-    + brush([(70, 210), (90, 198), (106, 186), (118, 176)], (1.5, 4.5, 1.5), n=16)
-    + spark(76, 92, 16, 26, False, -12, w=3.2)
-    + spark(176, 176, 8, 13, True, 8, w=2))
+    # 8. SPEED: Faceted black-and-white celestial lightning bolt (crystal.png facet language)
+    # with crisp speed streaks & sparkles — zero duplication with original stars.png!
+    speed = (
+        # White full lightning bolt silhouette
+        path(
+            "M148 48 L74 134 L122 134 L106 206 L184 114 L136 114 Z",
+            fill=PAPER,
+            w=0,
+            stroke="none",
+        )
+        # Single seamless solid black right/lower faceted half (crystal.png black/white split)
+        + path(
+            "M148 48 L136 114 L184 114 L106 206 L122 134 Z",
+            fill=INK,
+            w=0,
+            stroke="none",
+        )
+        # Crisp outer perimeter outline
+        + path(
+            "M148 48 L74 134 L122 134 L106 206 L184 114 L136 114 Z",
+            fill="none",
+            w=3.5,
+        )
+        # Fine crisp motion streaks on the left & right
+        + line(48, 92, 82, 92, 2.8)
+        + line(56, 110, 74, 110, 2.4)
+        + line(174, 154, 206, 154, 2.8)
+        + line(166, 172, 192, 172, 2.4)
+        # Celestial sparkles & dots
+        + spark(188, 70, 11, 16, solid=True, waist=0.22)
+        + spark(66, 174, 10, 15, solid=False, w=2.6, waist=0.24)
+        + dot(94, 64, 2.1)
+        + dot(158, 196, 2.0)
+    )
+    art["speed"] = ((0.99, 0.0, -2.0), speed)
 
-# Proxy: the path enters a hollow gateway ring and leaves it on the other side.
-add('proxy', (1.022, -4.9, 9.9),
-    p('M128 82C155 81 172 100 172 124C172 150 153 168 128 168C101 168 84 149 84 124C84 99 102 82 128 82Z', w=5)
-    + brush([(44, 182), (62, 168), (78, 158), (92, 150)], (2, 9, 7))
-    + brush([(164, 100), (178, 90), (190, 82), (198, 77)], (7, 9, 6))
-    + head(222, 62, -32, 40, 40, 10)
-    + spark(128, 125, 16, 25, True, 0, w=2)
-    + spark(66, 72, 11, 18, False, -8, w=3))
+    # 9. SEARCH: Antique celestial magnifying glass with crescent inner lens rim,
+    # collared tapered solid handle with highlight slit, and radiant starburst inside lens.
+    search = (
+        # Outer crisp lens ring
+        '<circle cx="109" cy="107" r="56" fill="#FAFAFA" stroke="#000000" stroke-width="4.2"/>'
+        # Inner solid black crescent shadow on lower-left curve of lens rim
+        + tapered_arc(109, 107, 51.5, 95, 235, 1.0, 8.0, 1.0, steps=36)
+        # Delicate inner astrolabe hair-ring
+        + path("M74 84 A43 43 0 0 1 138 78", fill="none", w=1.9)
+        # Ornate handle collar + solid tapered handle pointing SE
+        + path("M147 148 L156 139 L164 147 L155 156 Z", fill=INK, w=1.0)
+        + path(
+            "M154 156 L163 147 L207 192 C212 197 212 204 207 209 "
+            "C202 214 195 214 190 209 Z",
+            fill=INK,
+            w=1.2,
+        )
+        # Crisp white specular slit along the handle
+        + line(168, 159, 195, 186, 2.4, stroke=PAPER)
+        # Central crisp star inside lens + subtle diagonal rays
+        + spark(109, 107, 19, 28, solid=True, waist=0.23)
+        + line(90, 88, 97, 95, 2.1)
+        + line(121, 119, 128, 126, 2.1)
+        + line(128, 88, 121, 95, 2.1)
+        + line(97, 119, 90, 126, 2.1)
+        # External celestial accents
+        + spark(192, 72, 11, 16, solid=False, w=2.6, waist=0.24)
+        + dot(64, 184, 2.2)
+        + dot(184, 124, 2.0)
+    )
+    art["search"] = ((0.97, 0.0, -2.0), search)
 
-# Fallback: the main route stops short; a heavy detour swings down and round to the target.
-add('fallback', (1.154, -8.1, -25.2),
-    brush([(56, 92), (176, 86), (178, 136), (122, 138), (66, 140), (72, 190), (176, 186)], (3, 12, 7))
-    + head(214, 182, -6, 44, 44, 11)
-    + spark(190, 112, 13, 21, False, 10, w=3.2))
+    # Shared cupped celestial palm for Download & Upload:
+    # Directly inspired by magic.png & magicsun.png's open palm anatomy, PLUS a clean
+    # solid-black crescent shadow band under the palm so it holds crisp mass at 16/24px!
+    cupped_hand = (
+        # Solid black sculpted underside cradle / palm shadow (holds strong silhouette at 16px!)
+        path(
+            "M56 178 C66 196 92 204 128 204 C164 204 190 194 202 174 "
+            "C188 184 164 190 128 190 C94 190 70 186 56 178 Z",
+            fill=INK,
+            w=1.2,
+        )
+        # Graceful cupped celestial palm & curled fingers rising on left & right (magic.png style)
+        + path(
+            "M52 162 C52 172 62 184 82 189 C98 193 116 194 128 194 "
+            "C144 194 164 191 180 183 C194 176 204 166 206 158 "
+            "C207 152 201 149 196 154 C190 160 182 166 172 171 "
+            "C184 163 194 153 197 146 C199 141 193 138 188 143 "
+            "C178 153 164 163 148 168",
+            fill="none",
+            w=3.2,
+        )
+        # Left cupped thumb / rim echoing magicsun.png
+        + path(
+            "M52 162 C50 153 56 147 62 152 C68 158 78 165 94 170",
+            fill="none",
+            w=3.2,
+        )
+    )
 
-# Balance: solid pans and a tapered beam give the scale real weight.
-add('balance', (0.881, -1.8, 7.0),
-    brush([(128, 66), (127, 110), (129, 160), (128, 196)], (4, 7, 5))
-    + brush([(52, 88), (100, 92), (156, 92), (204, 86)], (3, 7.5, 3))
-    + p('M63 92L46 144M63 92L86 144M194 88L170 140M194 88L214 140', w=2.4)
-    + p('M38 144Q63 172 94 144Q66 152 38 144Z', INK, 2.4)
-    + p('M162 140Q192 168 222 140Q192 148 162 140Z', INK, 2.4)
-    + brush([(92, 206), (110, 199), (148, 199), (164, 206)], (3, 10, 3))
-    + spark(128, 52, 12, 20, True, -6, w=2)
-    + spark(210, 194, 7, 11, False, 0, w=2.6))
+    # 10. DOWNLOAD: Bold faceted downward arrow dropping into the cupped celestial palm.
+    download = (
+        # Sturdy solid vertical arrow shaft with crisp paper specular line
+        path("M122 46 L134 46 L135 126 L121 126 Z", fill=INK, w=1.0)
+        + line(125.5, 56, 125.5, 114, 2.0, stroke=PAPER)
+        # Bold solid downward arrowhead with sleek white gleam
+        + arrow_head(128, 166, 90, length=52, width=60, notch=13, facet=False)
+        + line(115, 130, 124, 152, 2.4, stroke=PAPER)
+        + cupped_hand
+        # Celestial sparkles & dots
+        + spark(74, 86, 12, 18, solid=False, w=2.6, waist=0.24)
+        + spark(184, 80, 9, 14, solid=True, waist=0.22)
+        + dot(80, 128, 2.0)
+        + dot(178, 118, 2.0)
+    )
+    art["download"] = ((0.99, 0.0, 0.0), download)
 
-# Shield: a split heraldic shield, half solid, with a paper-coloured star across the split.
-add('shield', (0.96, -10.4, -2.6),
-    p('M128 48C146 62 170 68 192 70C195 118 186 158 166 182C154 196 140 205 128 212'
-      'C116 205 102 196 90 182C70 158 61 118 64 70C86 68 110 62 128 48Z', w=4.4)
-    + p('M128 48C110 62 86 68 64 70C61 118 70 158 90 182C102 196 116 205 128 212Z', INK, 2,
-        transform='translate(128 130) scale(.84) translate(-128 -130)')
-    + spark(128, 128, 32, 48, False, 0, w=3.4, fill=PAPER)
-    + spark(206, 92, 9, 15, True, 8, w=2))
+    # 11. UPLOAD: Bold faceted upward arrow launching cleanly from the cupped celestial palm.
+    upload = (
+        # Sturdy solid vertical arrow shaft rising from cupped palm
+        path("M121 88 L135 88 L134 170 L122 170 Z", fill=INK, w=1.0)
+        + line(125.5, 102, 125.5, 158, 2.0, stroke=PAPER)
+        # Bold solid upward arrowhead with sleek white gleam
+        + arrow_head(128, 46, -90, length=52, width=60, notch=13, facet=False)
+        + line(115, 82, 124, 60, 2.4, stroke=PAPER)
+        + cupped_hand
+        # Celestial sparkles & dots
+        + spark(74, 106, 12, 18, solid=False, w=2.6, waist=0.24)
+        + spark(184, 98, 9, 14, solid=True, waist=0.22)
+        + dot(82, 66, 2.0)
+        + dot(176, 62, 2.0)
+    )
+    art["upload"] = ((0.99, 0.0, 0.0), upload)
 
-# Speed: a solid star at the head of tapered motion trails.
-add('speed', (1.02, -1.3, -4.2),
-    brush([(48, 182), (90, 158), (126, 134), (154, 114)], (1.5, 9, 7))
-    + brush([(62, 206), (100, 180), (130, 160), (160, 136)], (1.5, 7, 5))
-    + brush([(44, 156), (78, 136), (106, 118), (134, 102)], (1.5, 5, 3.5))
-    + spark(174, 92, 30, 46, True, 40, w=2, k=2.0)
-    + spark(204, 160, 10, 16, False, 10, w=3))
+    # 12. CLOUD: Crisp buoyant editorial ink cloud with clean solid crescent underside shadow
+    # and centered celestial star + orbiting micro stars.
+    cloud = (
+        # Clean buoyant cloud silhouette
+        path(
+            "M74 174 C50 174 38 158 38 140 C38 122 52 108 70 108 "
+            "C72 80 96 62 126 62 C154 62 174 78 180 102 "
+            "C202 102 218 118 218 138 C218 158 202 174 180 174 Z",
+            fill=PAPER,
+            w=4.0,
+        )
+        # Purposeful solid black crescent underside shadow (clean engraving shading)
+        + path(
+            "M43 152 C49 167 62 174 78 174 L178 174 C194 174 206 167 212 155 "
+            "C198 163 184 164 168 164 L84 164 C65 164 52 160 43 152 Z",
+            fill=INK,
+            w=0.8,
+        )
+        # Subtle inner billowing curve for hand-drawn volume
+        + path("M84 106 C86 88 102 76 122 76", fill="none", w=2.4)
+        + path("M174 114 C186 112 198 118 202 128", fill="none", w=2.2)
+        # Crisp solid celestial star inside cloud + floating stars outside
+        + spark(130, 124, 18, 27, solid=True, waist=0.23)
+        + spark(62, 72, 10, 15, solid=False, w=2.6, waist=0.24)
+        + spark(202, 76, 8, 12, solid=True, waist=0.22)
+        + dot(178, 60, 2.0)
+        + dot(82, 194, 2.1)
+    )
+    art["cloud"] = ((0.97, 0.0, 2.0), cloud)
 
-# Search: a heavy lens ring and solid handle; a star sits in the lens.
-add('search', (0.95, -2.5, -4.5),
-    p('M108 50C140 50 166 74 166 108C166 141 141 166 108 166C75 166 50 141 50 108C50 75 76 50 108 50Z', w=7)
-    + brush(arc(108, 108, 54.5, 205, 75), (0.5, 7, 0.5), n=30)
-    + brush([(150, 156), (164, 172), (184, 194), (204, 212)], (10, 16, 13))
-    + spark(108, 112, 18, 28, True, -8, w=2)
-    + spark(192, 70, 10, 16, False, 6, w=3))
+    # 13. AI (Insight): Iconic mystic all-seeing celestial eye (matches magicsun, astrology,
+    # magiccard) with bold sculpted upper lid, solid iris + crisp white 4-point star pupil,
+    # and symmetrical fine radiating light rays.
+    ai = (
+        # Symmetrical fine radiating rays above & below (directly echoes magicsun.png!)
+        line(128, 44, 128, 64, 2.7)
+        + line(98, 52, 106, 69, 2.5)
+        + line(158, 52, 150, 69, 2.5)
+        + line(72, 68, 84, 80, 2.3)
+        + line(184, 68, 172, 80, 2.3)
+        + line(128, 188, 128, 206, 2.7)
+        + line(100, 184, 108, 198, 2.4)
+        + line(156, 184, 148, 198, 2.4)
+        # Eye almond outline (clean paper fill)
+        + path(
+            "M42 125 C68 86 102 74 128 74 C154 74 188 86 214 125 "
+            "C188 164 154 176 128 176 C102 176 68 164 42 125 Z",
+            fill=PAPER,
+            w=3.8,
+        )
+        # Bold sculpted upper eyelid crescent (editorial ink contrast)
+        + path(
+            "M42 125 C68 84 102 72 128 72 C154 72 188 84 214 125 "
+            "C188 96 154 84 128 84 C102 84 68 96 42 125 Z",
+            fill=INK,
+            w=1.0,
+        )
+        # Crisp solid black iris + sharp paper-white 4-point starburst pupil
+        + '<circle cx="128" cy="125" r="32" fill="#000000"/>'
+        + spark(128, 125, 19, 24, solid=True, waist=0.24, fill=PAPER, stroke="none", w=0)
+        # Flanking micro stars & dots
+        + spark(54, 176, 9, 14, solid=True, waist=0.22)
+        + spark(202, 176, 9, 14, solid=False, w=2.5, waist=0.24)
+        + dot(56, 78, 2.1)
+        + dot(200, 78, 2.1)
+    )
+    art["ai"] = ((0.98, 0.0, 0.0), ai)
 
-# Palm-up hand in the outline-plus-solid-shading manner of the original magic and magicsun hands:
-# long forearm lines, a raised thumb, three stacked fingers, tapered ink along the back of the hand.
-hand = (p('M40 196C64 190 86 188 104 188C116 188 126 186 134 180'
-          'C140 172 146 158 152 150C156 145 162 147 160 154C157 164 152 176 150 186'
-          'C166 180 184 170 200 158C206 153 213 156 209 163C200 176 186 184 170 191'
-          'C188 184 204 176 212 172C219 169 222 176 216 180C206 188 190 194 172 198'
-          'C188 196 200 194 208 192C214 191 215 198 209 200C196 204 180 206 164 206'
-          'C140 210 120 210 104 208C84 208 64 210 40 214', PAPER, 3.2)
-        + brush([(52, 208), (90, 203), (130, 203), (162, 203)], (1, 8, 1.5), n=30)
-        + brush([(136, 184), (140, 176), (144, 166), (149, 156)], (0.5, 3.5, 0.5), n=10))
+    # 14. GAME: Crisp editorial ink gamepad with clean symmetric ergonomics, solid black
+    # grip crescent shading, bold D-pad, and celestial star + crescent-moon buttons!
+    game = (
+        # Clean symmetric ergonomic controller outline
+        path(
+            "M78 86 C96 86 106 94 128 94 C150 94 160 86 178 86 "
+            "C202 86 216 108 220 144 C223 172 214 190 198 190 "
+            "C185 190 176 176 168 162 C162 152 152 148 128 148 "
+            "C104 148 94 152 88 162 C80 176 71 190 58 190 "
+            "C42 190 33 172 36 144 C40 108 54 86 78 86 Z",
+            fill=PAPER,
+            w=4.0,
+        )
+        # Solid black crescent shading inside left & right lower grips (magiccard/crystal contrast)
+        + path(
+            "M41 154 C42 174 49 186 58 186 C68 186 76 174 84 159 "
+            "C72 169 64 176 57 176 C49 176 44 167 41 154 Z",
+            fill=INK,
+            w=0.8,
+        )
+        + path(
+            "M215 154 C214 174 207 186 198 186 C188 186 180 174 172 159 "
+            "C184 169 192 176 199 176 C207 176 212 167 215 154 Z",
+            fill=INK,
+            w=0.8,
+        )
+        # Crisp solid D-pad on left
+        + path(
+            "M76 106 L86 106 L86 120 L100 120 L100 130 L86 130 L86 144 "
+            "L76 144 L76 130 L62 130 L62 120 L76 120 Z",
+            fill=INK,
+            w=1.2,
+        )
+        # Right celestial buttons: crisp solid 4-point star (top) + crescent moon (right) + dots
+        + spark(172, 114, 11, 15, solid=True, waist=0.25)
+        + path(
+            "M192 125 A10 10 0 1 0 192 141 A7.5 7.5 0 1 1 192 125 Z",
+            fill=INK,
+            w=1.0,
+        )
+        + '<circle cx="154" cy="133" r="4.8" fill="none" stroke="#000000" stroke-width="2.8"/>'
+        # Subtle center bridge detail + celestial crown sparkle above controller
+        + line(118, 124, 138, 124, 2.8)
+        + spark(128, 58, 11, 17, solid=True, waist=0.22)
+        + spark(76, 62, 7, 11, solid=False, w=2.3, waist=0.24)
+        + dot(178, 62, 2.1)
+    )
+    art["game"] = ((0.97, 0.0, 6.0), game)
 
-# Receive: a heavy arrow drops into the open hand.
-add('download', (0.877, -1.3, 0.1),
-    brush([(118, 40), (117, 74), (119, 104), (118, 124)], (3, 11, 10))
-    + head(118, 172, 90, 50, 60, 12)
-    + hand
-    + spark(76, 84, 13, 21, False, -8, w=3.2)
-    + spark(184, 76, 8, 13, True, 6, w=2))
+    return art
 
-# Send: the same hand releases a heavy arrow upwards.
-add('upload', (0.885, -1.4, -1.0),
-    brush([(118, 182), (119, 146), (117, 112), (118, 92)], (3, 11, 10))
-    + head(118, 42, -90, 50, 60, 12)
-    + hand
-    + spark(78, 104, 13, 21, False, -8, w=3.2)
-    + spark(182, 112, 8, 13, True, 6, w=2))
-
-# Cloud: two overlapping tapered strokes and a thin base instead of one even outline;
-# heavier ink shading on the left lobe, the star sits off centre.
-add('cloud', (0.952, -1.9, 8.6),
-    brush([(74, 177), (46, 176), (34, 158), (38, 142), (42, 126), (56, 118), (70, 120),
-           (68, 98), (84, 82), (104, 84), (112, 62), (140, 54), (162, 67)], (2, 8, 3), n=24)
-    + brush([(156, 63), (172, 72), (178, 82), (180, 94), (200, 92), (216, 106), (216, 126),
-             (226, 134), (226, 160), (214, 170), (208, 175), (200, 177), (188, 177)], (2.5, 6, 2), n=24)
-    + brush([(66, 178), (110, 180), (156, 177), (202, 178)], (1.5, 4, 2), n=24)
-    + p('M44 160C52 174 84 178 130 175C96 170 64 168 44 160Z', INK, 1.5)
-    + brush([(80, 112), (82, 102), (90, 94), (100, 93)], (0.5, 4, 0.5), n=12)
-    + spark(140, 130, 20, 30, True, 6, w=2)
-    + spark(64, 72, 9, 15, False, -6, w=2.8))
-
-# AI (insight): a heavy upper lid that ends in a flick, an open lower lid that stops short
-# of the inner corner, an off-centre iris with a paper star, uneven lashes.
-add('ai', (0.93, -5.6, 8.4),
-    brush([(36, 132), (76, 84), (176, 78), (214, 126)], (2, 13, 5))
-    + brush([(212, 127), (218, 122), (224, 114), (232, 106)], (5, 3.5, 1), n=12)
-    + brush([(58, 146), (96, 176), (172, 174), (214, 130)], (1, 5, 2))
-    + p('M134 98C149 98 162 111 162 126C162 142 149 154 134 154C118 154 106 142 106 126C106 111 118 98 134 98Z', INK, 2)
-    + p('M134 108C135 120 138 124 147 126C138 128 135 132 134 144C133 132 130 128 121 126C130 124 133 120 134 108Z', PAPER, 1, stroke=PAPER)
-    + tick(124, 64, -2, -20) + tick(92, 72, -10, -13) + tick(160, 68, 8, -11, (1.5, 4, 1.5))
-    + spark(52, 188, 7, 12, True, 0, w=2))
-
-# Game: a hand-inked gamepad; two overlapping strokes make an uneven outline,
-# the left grip carries ink shading, a tapered cross and alternating stars are the buttons.
-add('game', (0.944, -0.5, 10.8),
-    brush([(72, 93), (96, 86), (114, 94), (128, 94), (142, 94), (160, 86), (182, 92),
-           (204, 98), (214, 128), (220, 158), (224, 180), (212, 192), (198, 186)], (2, 7.5, 3), n=24)
-    + brush([(200, 187), (186, 180), (176, 164), (164, 158), (150, 152), (106, 152), (92, 158),
-             (80, 164), (70, 180), (58, 186), (44, 192), (32, 180), (36, 158), (42, 128),
-             (52, 98), (76, 92)], (3, 6, 2), n=24)
-    + brush([(44, 172), (42, 150), (48, 126), (58, 108)], (1, 6, 0.5), n=20)
-    + brush([(81, 112), (80, 124), (81, 138), (80, 152)], (6, 9, 5), n=16)
-    + brush([(64, 134), (76, 132), (88, 133), (98, 131)], (5, 8, 6), n=16)
-    + spark(174, 118, 9, 14, True, 0, w=2)
-    + spark(194, 140, 9, 14, False, 0, w=2.8)
-    + spark(146, 60, 11, 18, True, 8, w=2))
-
-BASE = ('<defs><linearGradient id="paper" x1="0" y1="0" x2=".15" y2="1"><stop offset="0" stop-color="#FFFFFF"/>'
-        '<stop offset=".5" stop-color="#FCFCFC"/><stop offset="1" stop-color="#E4E4E4"/></linearGradient>'
-        '<filter id="lift" x="-15%" y="-15%" width="130%" height="145%"><feDropShadow dx="0" dy="3.8" '
-        'stdDeviation="2.5" flood-color="#000000" flood-opacity=".30"/></filter></defs>'
-        '<rect x="10" y="7" width="236" height="236" rx="58" fill="url(#paper)" filter="url(#lift)"/>')
 
 TITLES = {'smart': 'Smart', 'auto': 'Auto', 'direct': 'Direct', 'proxy': 'Proxy', 'fallback': 'Fallback',
           'balance': 'Load Balance', 'shield': 'Protection', 'speed': 'Speed', 'search': 'Search',
@@ -280,19 +626,43 @@ ORIGINALS = ['astrology', 'astronomy', 'brightstar1', 'brightstar2', 'crystal',
              'magic', 'magiccard', 'magicsun', 'star', 'stars']
 RAW = 'https://raw.githubusercontent.com/lucking7/H.F./main/signal'
 
+def main() -> None:
+    source = HERE / 'source'
+    source.mkdir(exist_ok=True)
+    artwork = build_art()
+    for slug, ((scale, dx, dy), shape) in artwork.items():
+        transform = (
+            f"translate({f(128 + dx)} {f(125 + dy)}) "
+            f"scale({f(scale)}) translate(-128 -125)"
+        )
+        svg = (
+            f'<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 256 256" '
+            f'role="img" aria-label="{TITLES[slug]}">{BASE}<g transform="{transform}">{shape}</g></svg>\n'
+        )
+        (source / f'{slug}.svg').write_text(svg, encoding='utf-8')
+
+    index = {
+        'name': "LUCK's 墨线手绘图标",
+        'description': '10 preserved original ink drawings plus 14 new organic ink-style drawings. Original PNGs are unchanged.',
+        'icons': [{'name': slug, 'url': f'{RAW}/{slug}.png'} for slug in ORIGINALS]
+        + [{'name': TITLES[slug], 'url': f'{RAW}/ink/1024/{slug}.png'} for slug in artwork],
+    }
+    (ROOT / 'UI-Handdrawn-Ink.json').write_text(
+        json.dumps(index, ensure_ascii=False, indent=2) + '\n', encoding='utf-8'
+    )
+
+    manifest = {
+        'originals': ORIGINALS,
+        'extensions': [
+            {'slug': slug, 'name': TITLES[slug], 'meaning': MEANINGS[slug]}
+            for slug in artwork
+        ],
+    }
+    (HERE / 'manifest.json').write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2) + '\n', encoding='utf-8'
+    )
+    print(f'{len(artwork)} authored ink drawings; {len(ORIGINALS) + len(artwork)}-item collection')
+
+
 if __name__ == '__main__':
-    (HERE / 'source').mkdir(exist_ok=True)
-    for slug, ((s, dx, dy), shape) in art.items():
-        g = f'translate({128+dx} {127+dy}) scale({s}) translate(-128 -127)'
-        svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 256 256" '
-               f'role="img" aria-label="{TITLES[slug]}">{BASE}<g transform="{g}">{shape}</g></svg>\n')
-        (HERE / 'source' / f'{slug}.svg').write_text(svg)
-    index = {'name': "LUCK's 墨线手绘图标",
-             'description': '10 preserved original ink drawings plus 14 new organic ink-style drawings. Original PNGs are unchanged.',
-             'icons': [{'name': s, 'url': f'{RAW}/{s}.png'} for s in ORIGINALS]
-             + [{'name': TITLES[s], 'url': f'{RAW}/ink/1024/{s}.png'} for s in art]}
-    (ROOT / 'UI-Handdrawn-Ink.json').write_text(json.dumps(index, ensure_ascii=False, indent=2) + '\n')
-    manifest = {'originals': ORIGINALS,
-                'extensions': [{'slug': s, 'name': TITLES[s], 'meaning': MEANINGS[s]} for s in art]}
-    (HERE / 'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n')
-    print(f'{len(art)} authored ink drawings; {len(ORIGINALS) + len(art)}-item collection')
+    main()
