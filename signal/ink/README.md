@@ -1,14 +1,14 @@
 # Ink hand-drawn collection
 
-The Ink subscription contains ten decorative PNGs and fourteen original vector drawings. [Subscribe to Ink](../../UI-Handdrawn-Ink.json)
+The Ink subscription contains ten decorative PNGs and twelve original vector drawings. [Subscribe to Ink](../../UI-Handdrawn-Ink.json)
 
 ## Artwork
 
 The original PNGs are kept at their existing `signal/` paths. Their Git history records when they entered the repository. The original artists and source pages are still unknown. [Provenance and redesign review](REVIEW.md)
 
-The fourteen drawings share a paper tile and use solid black shapes alongside fine pen strokes. The redraws include a relay arrow through a crescent gate for Proxy, a faceted lightning bolt for Speed, and paired stars and arrows for Download and Upload. The SVGs live in `source/`, with transparent-corner PNGs in `128/` and `1024/`.
+The twelve drawings share a paper tile and use solid black shapes alongside fine pen strokes. The redraws include a relay arrow through a crescent gate for Proxy and a faceted lightning bolt for Speed. The SVGs live in `source/`, with transparent-corner PNGs in `128/` and `1024/`.
 
-![24 ink-style icons](preview.png)
+![22 ink-style icons](preview.png)
 
 ## Rebuild
 

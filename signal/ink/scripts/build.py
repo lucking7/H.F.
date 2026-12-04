@@ -1,6 +1,6 @@
 """Build SVG sources and indexes for the hand-drawn ink collection.
 
-The fourteen extensions use black ink, solid shapes, and celestial details on
+The twelve extensions use black ink, solid shapes, and celestial details on
 the paper tile shared by the ten established designs.
 """
 
@@ -433,70 +433,7 @@ def build_art() -> dict[str, tuple[tuple[float, float, float], str]]:
     )
     art["search"] = ((0.97, 0.0, -2.0), search)
 
-    # Shared cupped celestial palm for Download & Upload:
-    # Directly inspired by magic.png & magicsun.png's open palm anatomy, PLUS a clean
-    # solid-black crescent shadow band under the palm so it holds crisp mass at 16/24px!
-    cupped_hand = (
-        # Solid black sculpted underside cradle / palm shadow (holds strong silhouette at 16px!)
-        path(
-            "M56 178 C66 196 92 204 128 204 C164 204 190 194 202 174 "
-            "C188 184 164 190 128 190 C94 190 70 186 56 178 Z",
-            fill=INK,
-            w=1.2,
-        )
-        # Graceful cupped celestial palm & curled fingers rising on left & right (magic.png style)
-        + path(
-            "M52 162 C52 172 62 184 82 189 C98 193 116 194 128 194 "
-            "C144 194 164 191 180 183 C194 176 204 166 206 158 "
-            "C207 152 201 149 196 154 C190 160 182 166 172 171 "
-            "C184 163 194 153 197 146 C199 141 193 138 188 143 "
-            "C178 153 164 163 148 168",
-            fill="none",
-            w=3.2,
-        )
-        # Left cupped thumb / rim echoing magicsun.png
-        + path(
-            "M52 162 C50 153 56 147 62 152 C68 158 78 165 94 170",
-            fill="none",
-            w=3.2,
-        )
-    )
-
-    # 10. DOWNLOAD: Bold faceted downward arrow dropping into the cupped celestial palm.
-    download = (
-        # Sturdy solid vertical arrow shaft with crisp paper specular line
-        path("M122 46 L134 46 L135 126 L121 126 Z", fill=INK, w=1.0)
-        + line(125.5, 56, 125.5, 114, 2.0, stroke=PAPER)
-        # Bold solid downward arrowhead with sleek white gleam
-        + arrow_head(128, 166, 90, length=52, width=60, notch=13, facet=False)
-        + line(115, 130, 124, 152, 2.4, stroke=PAPER)
-        + cupped_hand
-        # Celestial sparkles & dots
-        + spark(74, 86, 12, 18, solid=False, w=2.6, waist=0.24)
-        + spark(184, 80, 9, 14, solid=True, waist=0.22)
-        + dot(80, 128, 2.0)
-        + dot(178, 118, 2.0)
-    )
-    art["download"] = ((0.99, 0.0, 0.0), download)
-
-    # 11. UPLOAD: Bold faceted upward arrow launching cleanly from the cupped celestial palm.
-    upload = (
-        # Sturdy solid vertical arrow shaft rising from cupped palm
-        path("M121 88 L135 88 L134 170 L122 170 Z", fill=INK, w=1.0)
-        + line(125.5, 102, 125.5, 158, 2.0, stroke=PAPER)
-        # Bold solid upward arrowhead with sleek white gleam
-        + arrow_head(128, 46, -90, length=52, width=60, notch=13, facet=False)
-        + line(115, 82, 124, 60, 2.4, stroke=PAPER)
-        + cupped_hand
-        # Celestial sparkles & dots
-        + spark(74, 106, 12, 18, solid=False, w=2.6, waist=0.24)
-        + spark(184, 98, 9, 14, solid=True, waist=0.22)
-        + dot(82, 66, 2.0)
-        + dot(176, 62, 2.0)
-    )
-    art["upload"] = ((0.99, 0.0, 0.0), upload)
-
-    # 12. CLOUD: Crisp buoyant editorial ink cloud with clean solid crescent underside shadow
+    # 10. CLOUD: Crisp buoyant editorial ink cloud with clean solid crescent underside shadow
     # and centered celestial star + orbiting micro stars.
     cloud = (
         # Clean buoyant cloud silhouette
@@ -526,7 +463,7 @@ def build_art() -> dict[str, tuple[tuple[float, float, float], str]]:
     )
     art["cloud"] = ((0.97, 0.0, 2.0), cloud)
 
-    # 13. AI (Insight): Iconic mystic all-seeing celestial eye (matches magicsun, astrology,
+    # 11. AI (Insight): Iconic mystic all-seeing celestial eye (matches magicsun, astrology,
     # magiccard) with bold sculpted upper lid, solid iris + crisp white 4-point star pupil,
     # and symmetrical fine radiating light rays.
     ai = (
@@ -564,7 +501,7 @@ def build_art() -> dict[str, tuple[tuple[float, float, float], str]]:
     )
     art["ai"] = ((0.98, 0.0, 0.0), ai)
 
-    # 14. GAME: Crisp editorial ink gamepad with clean symmetric ergonomics, solid black
+    # 12. GAME: Crisp editorial ink gamepad with clean symmetric ergonomics, solid black
     # grip crescent shading, bold D-pad, and celestial star + crescent-moon buttons!
     game = (
         # Clean symmetric ergonomic controller outline
@@ -618,10 +555,10 @@ def build_art() -> dict[str, tuple[tuple[float, float, float], str]]:
 
 TITLES = {'smart': 'Smart', 'auto': 'Auto', 'direct': 'Direct', 'proxy': 'Proxy', 'fallback': 'Fallback',
           'balance': 'Load Balance', 'shield': 'Protection', 'speed': 'Speed', 'search': 'Search',
-          'download': 'Download', 'upload': 'Upload', 'cloud': 'Cloud', 'ai': 'AI', 'game': 'Game'}
+          'cloud': 'Cloud', 'ai': 'AI', 'game': 'Game'}
 MEANINGS = {'smart': '灵感', 'auto': '自动循环', 'direct': '直达', 'proxy': '穿梭', 'fallback': '备用路径',
-            'balance': '平衡', 'shield': '守护', 'speed': '疾行', 'search': '探寻', 'download': '接收',
-            'upload': '发送', 'cloud': '云端', 'ai': '智能洞察', 'game': '游玩'}
+            'balance': '平衡', 'shield': '守护', 'speed': '疾行', 'search': '探寻',
+            'cloud': '云端', 'ai': '智能洞察', 'game': '游玩'}
 ORIGINALS = ['astrology', 'astronomy', 'brightstar1', 'brightstar2', 'crystal',
              'magic', 'magiccard', 'magicsun', 'star', 'stars']
 RAW = 'https://raw.githubusercontent.com/lucking7/H.F./main/signal'
@@ -643,7 +580,7 @@ def main() -> None:
 
     index = {
         'name': "LUCK's 墨线手绘图标",
-        'description': '10 preserved original ink drawings plus 14 new organic ink-style drawings. Original PNGs are unchanged.',
+        'description': f'{len(ORIGINALS)} preserved original ink drawings plus {len(artwork)} new organic ink-style drawings. Original PNGs are unchanged.',
         'icons': [{'name': slug, 'url': f'{RAW}/{slug}.png'} for slug in ORIGINALS]
         + [{'name': TITLES[slug], 'url': f'{RAW}/ink/1024/{slug}.png'} for slug in artwork],
     }

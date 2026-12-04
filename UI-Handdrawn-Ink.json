@@ -1,6 +1,6 @@
 {
   "name": "LUCK's 墨线手绘图标",
-  "description": "10 preserved original ink drawings plus 14 new organic ink-style drawings. Original PNGs are unchanged.",
+  "description": "10 preserved original ink drawings plus 12 new organic ink-style drawings. Original PNGs are unchanged.",
   "icons": [
     {
       "name": "astrology",
@@ -77,14 +77,6 @@
     {
       "name": "Search",
       "url": "https://raw.githubusercontent.com/lucking7/H.F./main/signal/ink/1024/search.png"
-    },
-    {
-      "name": "Download",
-      "url": "https://raw.githubusercontent.com/lucking7/H.F./main/signal/ink/1024/download.png"
-    },
-    {
-      "name": "Upload",
-      "url": "https://raw.githubusercontent.com/lucking7/H.F./main/signal/ink/1024/upload.png"
     },
     {
       "name": "Cloud",

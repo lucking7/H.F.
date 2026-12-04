@@ -58,16 +58,6 @@
       "meaning": "探寻"
     },
     {
-      "slug": "download",
-      "name": "Download",
-      "meaning": "接收"
-    },
-    {
-      "slug": "upload",
-      "name": "Upload",
-      "meaning": "发送"
-    },
-    {
       "slug": "cloud",
       "name": "Cloud",
       "meaning": "云端"
