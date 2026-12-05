@@ -39,6 +39,7 @@ ICONS = [
     ('game', 'Game', 'gamepad-2', [0, 1, 2, 3], [], '#6D55CF', '#F0A030'),
     ('speedtest', 'Speedtest', 'gauge', [0], [], SLATE, '#F05A28'),
     ('block', 'Block', 'shield-ban', [1], [], SLATE, '#D93A2F'),
+    ('cdn', 'CDN', 'network', [0, 1], [], SLATE, '#0E9AA7'),
 ]
 
 PLATE = [

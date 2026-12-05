@@ -281,6 +281,10 @@
     {
       "name": "Block",
       "url": "https://raw.githubusercontent.com/lucking7/H.F./main/signal/services/144px/block.png"
+    },
+    {
+      "name": "CDN",
+      "url": "https://raw.githubusercontent.com/lucking7/H.F./main/signal/services/144px/cdn.png"
     }
   ]
 }

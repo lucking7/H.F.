@@ -1,6 +1,6 @@
 # Services
 
-Six policy-group icons for common service routes: Streaming, Messaging, Download, Game, Speedtest and Block. Each one takes a [Lucide](https://lucide.dev) glyph, splits its strokes into a main group and an accent group, and sets them as macOS 26 glass on the same gradient plate as the [region symbols](../../flags/regions/README.md). The 144 px PNGs have 7 px of transparent padding on each side for compact lists in Surge.
+Seven policy-group icons for common service routes: Streaming, Messaging, Download, Game, Speedtest, Block and CDN. Each one takes a [Lucide](https://lucide.dev) glyph, splits its strokes into a main group and an accent group, and sets them as macOS 26 glass on the same gradient plate as the [region symbols](../../flags/regions/README.md). The 144 px PNGs have 7 px of transparent padding on each side for compact lists in Surge.
 
 | Subscriptions | Artwork and editable source |
 | --- | --- |
@@ -14,8 +14,9 @@ Six policy-group icons for common service routes: Streaming, Messaging, Download
 | Game | `gamepad-2` | Controller | D-pad and buttons |
 | Speedtest | `gauge` | Dial | Needle |
 | Block | `shield-ban` | Shield | Slash |
+| CDN | `network` | Origin and links | Edge nodes |
 
-![Six service icons](preview.png)
+![Seven service icons](preview.png)
 
 ## Rebuild
 
