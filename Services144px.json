@@ -1,0 +1,30 @@
+{
+  "name": "LUCK's 服务图标 · 144px",
+  "description": "Service icons for policy groups, drawn from Lucide glyphs (ISC) in the macOS 26 style.",
+  "icons": [
+    {
+      "name": "Streaming",
+      "url": "https://raw.githubusercontent.com/lucking7/H.F./main/signal/services/144px/streaming.png"
+    },
+    {
+      "name": "Messaging",
+      "url": "https://raw.githubusercontent.com/lucking7/H.F./main/signal/services/144px/messaging.png"
+    },
+    {
+      "name": "Download",
+      "url": "https://raw.githubusercontent.com/lucking7/H.F./main/signal/services/144px/download.png"
+    },
+    {
+      "name": "Game",
+      "url": "https://raw.githubusercontent.com/lucking7/H.F./main/signal/services/144px/game.png"
+    },
+    {
+      "name": "Speedtest",
+      "url": "https://raw.githubusercontent.com/lucking7/H.F./main/signal/services/144px/speedtest.png"
+    },
+    {
+      "name": "Block",
+      "url": "https://raw.githubusercontent.com/lucking7/H.F./main/signal/services/144px/block.png"
+    }
+  ]
+}

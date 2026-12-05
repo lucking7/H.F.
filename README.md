@@ -2,7 +2,7 @@
 
 ## Collections
 
-Two combined subscriptions cover apps, flags, regional artwork, and UI. [All.json](https://raw.githubusercontent.com/lucking7/H.F./main/All.json) holds the full-size artwork, and [All144px.json](https://raw.githubusercontent.com/lucking7/H.F./main/All144px.json) holds the 144 px exports for compact lists such as Surge's icon picker. Each lists an image path once, so no icon appears twice at two sizes. Icons drawn only at full size, such as the rectangular flags and most brand logos, are only in `All.json`; the few drawn only at 144 px are only in `All144px.json`. REX icons are available through the dedicated REX subscriptions below.
+Two combined subscriptions cover apps, flags, regional artwork, services, and UI. [All.json](https://raw.githubusercontent.com/lucking7/H.F./main/All.json) holds the full-size artwork, and [All144px.json](https://raw.githubusercontent.com/lucking7/H.F./main/All144px.json) holds the 144 px exports for compact lists such as Surge's icon picker. Each lists an image path once, so no icon appears twice at two sizes. Icons drawn only at full size, such as the rectangular flags and most brand logos, are only in `All.json`; the few drawn only at 144 px are only in `All144px.json`. REX icons are available through the dedicated REX subscriptions below.
 
 | Collection | Indexes | Artwork and sources |
 | --- | --- | --- |
@@ -10,6 +10,7 @@ Two combined subscriptions cover apps, flags, regional artwork, and UI. [All.jso
 | Flags | [Rectangular](Flags.json) · [macOS 1024px](Flags-macOS.json) · [macOS 144px](Flags-macOS144px.json) | [Flag previews, Icon Composer projects and ICNS downloads](flags/README.md) |
 | Regions and organizations | Symbols [1024px](Region-Symbols.json) · [144px](Region-Symbols144px.json) · Colored letters [1024px](Region-Letters-Color.json) · [144px](Region-Letters-Color144px.json) | [Artwork, palette and sources](flags/regions/README.md) |
 | UI | [Combined UI](UI.json) · [Ink](UI-Handdrawn-Ink.json) | The combined index includes 25 images. The [ink collection](signal/ink/README.md) includes 10 originals and 12 new drawings. |
+| Services | [1024px](Services.json) · [144px](Services144px.json) | [Streaming, Messaging, Download, Game, Speedtest and Block, drawn from Lucide glyphs](signal/services/README.md) |
 | REX | [All 138 entries](REX.json) · [10 white platform badges](REX-Platforms.json) · [26 runtime logos](REX-Runtime.json) | [Collection guide](rex-icons/1.0.0/README.md) and [manifest of 181 image files](rex-icons/1.0.0/manifest.json), including original variants. |
 
 ## Local review

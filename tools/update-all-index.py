@@ -27,6 +27,8 @@ INDEXES = (
     'Region-Symbols144px.json',
     'Region-Letters-Color.json',
     'Region-Letters-Color144px.json',
+    'Services.json',
+    'Services144px.json',
 )
 COLLECTION_LABELS = {'flags': 'Flags', 'logo': 'Apps', 'signal': 'UI'}
 REGION_LABELS = {'symbols': 'Symbol', 'letters': 'Letters'}

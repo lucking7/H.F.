@@ -565,6 +565,30 @@
     {
       "name": "HK (Letters · 1024px)",
       "url": "https://raw.githubusercontent.com/lucking7/H.F./main/flags/regions/letters/png/HK.png"
+    },
+    {
+      "name": "Streaming",
+      "url": "https://raw.githubusercontent.com/lucking7/H.F./main/signal/services/png/streaming.png"
+    },
+    {
+      "name": "Messaging",
+      "url": "https://raw.githubusercontent.com/lucking7/H.F./main/signal/services/png/messaging.png"
+    },
+    {
+      "name": "Download",
+      "url": "https://raw.githubusercontent.com/lucking7/H.F./main/signal/services/png/download.png"
+    },
+    {
+      "name": "Game",
+      "url": "https://raw.githubusercontent.com/lucking7/H.F./main/signal/services/png/game.png"
+    },
+    {
+      "name": "Speedtest",
+      "url": "https://raw.githubusercontent.com/lucking7/H.F./main/signal/services/png/speedtest.png"
+    },
+    {
+      "name": "Block",
+      "url": "https://raw.githubusercontent.com/lucking7/H.F./main/signal/services/png/block.png"
     }
   ]
 }

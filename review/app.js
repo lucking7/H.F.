@@ -9,6 +9,8 @@ const indexes = [
   ["Region-Symbols144px.json", "地区与组织 · 意象 · 144 px"],
   ["Region-Letters-Color.json", "地区与组织 · 彩色字标 · 1024 px"],
   ["Region-Letters-Color144px.json", "地区与组织 · 彩色字标 · 144 px"],
+  ["Services.json", "服务 · 1024 px"],
+  ["Services144px.json", "服务 · 144 px"],
   ["UI.json", "UI 合集"],
   ["UI-Handdrawn-Ink.json", "手绘墨线"],
   ["REX.json", "REX 图标"],
